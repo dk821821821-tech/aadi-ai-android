@@ -16,19 +16,24 @@ body {
 }
 h1 {
   color: #00eaff;
-  margin-top: 32px;
+  margin-top: 24px;
   margin-bottom: 4px;
 }
+.sub {
+  color: #9beeff;
+  font-size: 13px;
+  margin-top: 0;
+}
 .circle {
-  width: 150px;
-  height: 150px;
+  width: 130px;
+  height: 130px;
   border: 4px solid #00eaff;
   border-radius: 50%;
-  margin: 26px auto 20px;
+  margin: 18px auto 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: bold;
   box-shadow: 0 0 25px #00eaff;
 }
@@ -36,15 +41,15 @@ button {
   background: #00cfff;
   color: #00101c;
   border: none;
-  padding: 12px 22px;
+  padding: 10px 18px;
   border-radius: 30px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
-  margin: 5px;
+  margin: 4px;
   cursor: pointer;
 }
 .row {
-  margin-top: 12px;
+  margin-top: 10px;
   display: flex;
   justify-content: center;
   gap: 8px;
@@ -53,32 +58,16 @@ button {
 input {
   width: 240px;
   max-width: 100%;
-  padding: 12px 16px;
+  padding: 11px 16px;
   border-radius: 24px;
   border: 1px solid #00eaff;
   background: #101933;
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   outline: none;
 }
-#status {
-  color: #00eaff;
-  margin-top: 18px;
-  font-size: 16px;
-}
-#reply {
-  color: #e8fbff;
-  margin: 12px auto 0;
-  max-width: 600px;
-  font-size: 16px;
-  line-height: 1.5;
-  background: #101933;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 234, 255, 0.25);
-}
 .chips {
-  margin-top: 14px;
+  margin-top: 12px;
   display: flex;
   justify-content: center;
   gap: 6px;
@@ -88,9 +77,27 @@ input {
   background: #132244;
   color: #9beeff;
   border: 1px solid #00eaff;
-  padding: 8px 12px;
+  padding: 7px 11px;
   border-radius: 18px;
-  font-size: 13px;
+  font-size: 12px;
+}
+#status {
+  color: #00eaff;
+  margin-top: 14px;
+  font-size: 14px;
+}
+#reply {
+  color: #e8fbff;
+  margin: 10px auto 0;
+  max-width: 680px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  background: #101933;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 234, 255, 0.28);
+  white-space: pre-line;
+  text-align: left;
 }
 </style>
 </head>
@@ -98,7 +105,7 @@ input {
 <body>
 
 <h1>RADHA AI</h1>
-<p>Study & Voice Assistant</p>
+<p class="sub">पढ़ाई • रैप & म्यूज़िक • मोटिवेशन • घरेलू उपाय</p>
 
 <div class="circle">RADHA</div>
 
@@ -108,39 +115,106 @@ input {
 </div>
 
 <div class="row">
-  <input id="msgInput" type="text" placeholder="पढ़ाई या सवाल लिखें...">
+  <input id="msgInput" type="text" placeholder="पढ़ाई, रैप, मोटिवेशन या सेहत पूछें...">
   <button onclick="handleText()">भेजो</button>
 </div>
 
 <div class="chips">
-  <button class="chip" onclick="handleCommand('पर्यायवाची बताओ')">पर्यायवाची</button>
-  <button class="chip" onclick="handleCommand('विलोम बताओ')">विलोम</button>
-  <button class="chip" onclick="handleCommand('टेंस बताओ')">टेंस</button>
-  <button class="chip" onclick="handleCommand('क्विज़ पूछो')">क्विज़</button>
+  <button class="chip" onclick="handleCommand('पर्यायवाची')">पर्यायवाची</button>
+  <button class="chip" onclick="handleCommand('विलोम')">विलोम</button>
+  <button class="chip" onclick="handleCommand('संधि और समास')">संधि/समास</button>
+  <button class="chip" onclick="handleCommand('टेंस')">टेंस</button>
+  <button class="chip" onclick="handleCommand('verb forms')">वर्ब्स</button>
+  <button class="chip" onclick="handleCommand('मैथ सूत्र')">मैथ सूत्र</button>
+  <button class="chip" onclick="handleCommand('विज्ञान सूत्र')">विज्ञान</button>
+  <button class="chip" onclick="handleCommand('जीके')">जीके</button>
+  <button class="chip" onclick="handleCommand('रैप टिप्स')">रैप/म्यूज़िक</button>
+  <button class="chip" onclick="handleCommand('हरियाणवी शब्द')">हरियाणवी</button>
+  <button class="chip" onclick="handleCommand('मोटिवेशन')">मोटिवेशन</button>
+  <button class="chip" onclick="handleCommand('जुकाम इलाज')">जुकाम</button>
+  <button class="chip" onclick="handleCommand('सिरदर्द इलाज')">सिरदर्द</button>
+  <button class="chip" onclick="handleCommand('पेट दर्द')">पेट दर्द</button>
+  <button class="chip" onclick="handleCommand('फिटनेस डाइट')">फिटनेस</button>
 </div>
 
 <p id="status">मैं तैयार हूँ!</p>
-<p id="reply">यहाँ सवाल-जवाब और पढ़ाई के नोट्स दिखेंगे।</p>
+<p id="reply">यहाँ पूरी पढ़ाई, रैप/बीट्स के नोट्स, मोटिवेशन और घरेलू उपाय दिखेंगे। कोई भी बटन दबाएँ या बोलकर पूछें।</p>
 
 <script>
 let recognition = null;
 let isAutoListen = false;
+let currentAudio = null;
 
 const qaBank = [
-  { keys: ["नमस्ते", "hello", "hi"], ans: "नमस्ते! मैं राधा हूँ। पढ़ाई या सवाल-जवाब के लिए पूछो।" },
+  // --- बेसिक ---
+  { keys: ["नमस्ते", "hello", "hi", "हेल्लो", "हलो"], ans: "नमस्ते! मैं राधा हूँ। पढ़ाई, रैप, मोटिवेशन या देसी घरेलू उपाय के बारे में पूछो।" },
   { keys: ["नाम"], ans: "मेरा नाम राधा एआई है।" },
-  { keys: ["ठीक", "हाल", "कैसे"], ans: "मैं बिल्कुल ठीक हूँ! आज क्या पढ़ना है?" },
+  { keys: ["ठीक", "हाल", "कैसे"], ans: "मैं बिल्कुल ठीक हूँ! आज पढ़ाई, म्यूज़िक या सेहत में से क्या करना है?" },
   { keys: ["टाइम", "समय"], ans: () => "अभी " + new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" }) + " हुआ है।" },
-  { keys: ["पर्यायवाची"], ans: "जल: पानी, नीर, सलिल। सूर्य: सूरज, रवि, भानु। हवा: पवन, वायु, समीर।" },
-  { keys: ["विलोम"], ans: "दिन-रात, सच-झूठ, प्रकाश-अंधेरा, कठिन-सरल, जीत-हार।" },
-  { keys: ["टेंस", "tense"], ans: "मुख्य टेंस 3 हैं: Present, Past और Future। हर एक के 4 रूप होते हैं।" },
-  { keys: ["क्विज़", "quiz", "सवाल"], ans: "सवाल: भारत की राजधानी क्या है? और पानी का रासायनिक सूत्र क्या है?" }
+
+  // --- हिंदी व्याकरण (Complete Class 10 Pack) ---
+  { keys: ["पर्यायवाची"], ans: "प्रमुख पर्यायवाची शब्द:\n• जल: पानी, नीर, सलिल, तोय, वारि\n• सूर्य: सूरज, रवि, भानु, दिनकर, दिवाकर\n• हवा: पवन, वायु, समीर, अनिल\n• अग्नि: आग, अनल, पावक, दहन\n• आकाश: गगन, नभ, अम्बर, व्योम\n• पृथ्वी: धरती, भू, भूमि, वसुधा, धरा\n• रात: रात्रि, निशा, रजनी, यामिनी\n• फूल: पुष्प, सुमन, कुसुम, प्रसून\n• चाँद: चंद्र, शशि, राकेश, मयंक\n• नदी: सरिता, तटिनी, तरंगिणी" },
+  { keys: ["विलोम"], ans: "प्रमुख विलोम शब्द:\n• दिन - रात | सच - झूठ | प्रकाश - अंधेरा\n• कठिन - सरल | जीत - हार | सुख - दुख\n• जीवन - मृत्यु | नवीन - प्राचीन | अच्छा - बुरा\n• स्वतंत्र - परतंत्र | धर्म - अधर्म | न्याय - अन्याय\n• लाभ - हानि | मित्र - शत्रु | आदर - अनादर" },
+  { keys: ["मुहावरे", "मुहावरा"], ans: "महत्वपूर्ण मुहावरे:\n• अंधे की लाठी - एकमात्र सहारा\n• ईद का चाँद होना - बहुत दिनों बाद दिखना\n• आग बबूला होना - बहुत क्रोधित होना\n• नौ दो ग्यारह होना - भाग जाना\n• कमर कसना - पक्का इरादा कर लेना\n• नाकों चने चबाना - बहुत परेशान होना\n• चार चाँद लगाना - शोभा बढ़ाना" },
+  { keys: ["समास", "संधि"], ans: "संधि (3 प्रकार):\n1. स्वर संधि (दीर्घ, गुण, वृद्धि, यण, अयादि)\n2. व्यंजन संधि\n3. विसर्ग संधि\n\nसमास (6 प्रकार):\n1. अव्ययीभाव (पहला पद प्रधान)\n2. तत्पुरुष (कारक चिह्न लोप)\n3. कर्मधारय (विशेषण-विशेष्य)\n4. द्विगु (पहला पद संख्या)\n5. द्वंद्व (जैसे माता-पिता)\n6. बहुव्रीहि (तीसरा अर्थ निकले)" },
+  { keys: ["अलंकार", "रस", "छंद"], ans: "मुख्य अलंकार:\n• अनुप्रास: एक ही वर्ण बार-बार आए\n• यमक: एक शब्द दो बार, अर्थ अलग\n• उपमा: तुलना (सा, सी, से)\n• रूपक: सीधा आरोप (मुख चंद्र है)\n\nप्रमुख रस:\n• शृंगार (रति), वीर (उत्साह), करुण (शोक), हास्य (हास), रौद्र (क्रोध), शांत (निर्वेद)।" },
+
+  // --- English Grammar & Vocabulary ---
+  { keys: ["टेंस", "tense"], ans: "टेंस 3 मुख्य प्रकार:\n1. Present (वर्तमान काल): ता है, रहा है, चुका है\n2. Past (भूतकाल): था/गया, रहा था, चुका था\n3. Future (भविष्य काल): गा/गी/गे, रहा होगा\n\nFormula:\n• Present Indefinite: Sub + V1(s/es) + Obj\n• Present Continuous: Sub + is/am/are + V1+ing + Obj\n• Present Perfect: Sub + has/have + V3 + Obj\n• Past Indefinite: Sub + V2 + Obj" },
+  { keys: ["verb", "वर्ब", "क्रिया"], ans: "ज़रूरी Verb Forms (V1 - V2 - V3):\n• Go - Went - Gone (जाना)\n• Come - Came - Come (आना)\n• Do - Did - Done (करना)\n• Write - Wrote - Written (लिखना)\n• Speak - Spoke - Spoken (बोलना)\n• See - Saw - Seen (देखना)\n• Make - Made - Made (बनाना)\n• Give - Gave - Given (देना)\n• Take - Took - Taken (लेना)\n• Learn - Learnt - Learnt (सीखना)" },
+  { keys: ["english", "इंग्लिश", "vocabulary", "शब्द", "grammar"], ans: "English सुधारने का तरीका:\n• रोज़ 5 नए शब्द + 5 उनके वाक्य लिखकर बोलो।\n• One Word: One who knows everything = Omniscient।\n• Synonyms: Big = Large, Happy = Joyful, Fast = Quick।\n• Antonyms: Hot × Cold, Start × Finish, Strong × Weak।" },
+
+  // --- मैथ / गणित ---
+  { keys: ["मैथ", "math", "गणित", "सूत्र", "formula"], ans: "मैथ के सारे ज़रूरी सूत्र:\n• (a + b)² = a² + b² + 2ab\n• (a - b)² = a² + b² - 2ab\n• a² - b² = (a + b)(a - b)\n• (a + b)³ = a³ + b³ + 3ab(a + b)\n• द्विघात सूत्र: x = (-b ± √(b² - 4ac)) / 2a\n• पाइथागोरस: कर्ण² = लंब² + आधार²\n• वृत्त: क्षेत्रफल = πr², परिधि = 2πr\n• बेलन का आयतन = πr²h | गोले का आयतन = (4/3)πr³\n• साधारण ब्याज = (P × R × T) / 100" },
+  { keys: ["त्रिकोणमिति", "trigonometry", "sin", "cos", "tan"], ans: "त्रिकोणमिति (लाल / कका):\n• sin θ = लंब / कर्ण | cos θ = आधार / कर्ण | tan θ = लंब / आधार\n• sin²θ + cos²θ = 1\n• 1 + tan²θ = sec²θ\n• मान: sin 0°=0, sin 30°=1/2, sin 45°=1/√2, sin 60°=√3/2, sin 90°=1" },
+
+  // --- विज्ञान & सामान्य ज्ञान ---
+  { keys: ["विज्ञान", "science", "भौतिक", "रसायन", "जीव"], ans: "विज्ञान (Physics, Chemistry, Biology):\n• पानी: H₂O | CO₂ | नमक: NaCl | ग्लूकोज़: C₆H₁₂O₆\n• ओम का नियम: V = I × R | बल: F = m × a\n• वेग = दूरी / समय | कार्य = बल × दूरी\n• pH मान: 7 से कम अम्ल, 7 उदासीन, 7 से ज़्यादा क्षार\n• कोशिका जीवन की मूल इकाई है।\n• प्रकाश संश्लेषण में पौधे CO₂ लेकर O₂ छोड़ते हैं।" },
+  { keys: ["जीके", "gk", "सामान्य ज्ञान", "भारत", "धरती", "आसमान"], ans: "सामान्य ज्ञान:\n• भारत की राजधानी: नई दिल्ली | कुल राज्य: 28\n• सबसे बड़ा ग्रह: बृहस्पति | लाल ग्रह: मंगल\n• धरती सूर्य के चारों ओर 365 दिन में चक्कर लगाती है।\n• मानव शरीर में 206 हड्डियाँ होती हैं।\n• भारत का संविधान 26 जनवरी 1950 को लागू हुआ।" },
+  { keys: ["क्विज़", "quiz", "सवाल"], ans: "आज का क्विज़:\n1. भारत के संविधान निर्माता कौन हैं?\n2. जल का रासायनिक सूत्र क्या है?\n3. (a-b)² का सूत्र क्या होता है?\n4. 'पृथ्वी' के 2 पर्यायवाची बताओ।" },
+
+  // --- रैप, म्यूज़िक & हरियाणवी (Personal Creative Pack) ---
+  { keys: ["रैप", "rap", "बीट", "beat", "hip hop", "गाना", "म्यूज़िक"], ans: "रैप और म्यूज़िक नोट्स:\n• स्ट्रक्चर: Intro (4-8 bars) → Verse 1 (16 bars) → Hook/Chorus (8 bars) → Verse 2 (16 bars) → Outro।\n• BPM आइडिया: ओल्ड स्कूल / स्टोरीटेलिंग 85-95 BPM, मॉडर्न/ट्रैप 120-140 BPM।\n• Multi-syllabic rhyme प्रैक्टिस करो और हमेशा अपनी असली कहानी (मेहनत, गाँव, वफ़ादारी, 2030 विज़न) लिखो।\n• BandLab में वोकल रिकॉर्ड करते वक्त शांत कमरा और थोड़ा reverb रखो।" },
+  { keys: ["हरियाणवी", "haryanvi", "बोली", "शब्द"], ans: "हरियाणवी रैप के लिए कुछ दमदार शब्द:\n• देसी ठाठ / रुक्का (शोर/चर्चा) / धाक (दबदबा)\n• बाज़ (ताकत/हुनर) / खड़क (ज़ोरदार आवाज़)\n• भाईचारा / वफ़ा / मैदान / खौफ़\n• टिप: साफ़ उच्चारण और देसी फ्लो ही असली पंच देता है।" },
+
+  // --- मोटिवेशन (Self-Made & 2030 Vision) ---
+  { keys: ["मोटिवेशन", "motivation", "हौसला", "सपना", "2030", "फ्यूचर"], ans: "2030 विज़न याद रखो:\n\"जो लोग हालात का बहाना बनाते हैं, वे वहीं रह जाते हैं। तुम खुद अपने दम पर इतिहास लिखने वाले हो।\nआज की रोज़ की पढ़ाई, मेहनत, फिटनेस और म्यूज़िक ही तुम्हें भीड़ से अलग बनाएंगे। फ़ोन की फालतू स्क्रॉलिंग बंद करो, काम करो और खामोशी से अपनी ताक़त बढ़ाओ!\"" },
+  { keys: ["हार", "थक", "मन नहीं", "डिमोटिवेट"], ans: "हिम्मत मत हारो! एक खराब दिन या पुरानी असफलता तुम्हारा भविष्य तय नहीं करती। पानी पियो, गहरी साँस लो और फिर से एक छोटे टास्क से शुरू करो। जीतने वाले वही हैं जो रुकते नहीं।" },
+
+  // --- सेहत & देसी घरेलू उपाय ---
+  { keys: ["जुकाम", "सर्दी", "खांसी", "cold", "cough"], ans: "सर्दी-जुकाम और खांसी का उपाय:\n• अदरक, तुलसी, काली मिर्च और गुड़ का काढ़ा पिएँ।\n• रात को हल्दी वाला गुनगुना दूध लें।\n• गर्म पानी की भाप लें और ठंडे पानी से बचें।\n(अगर 3–4 दिन में आराम न मिले या तेज़ बुखार हो तो डॉक्टर को दिखाएँ।)" },
+  { keys: ["सिरदर्द", "सर दर्द", "headache"], ans: "सिरदर्द का उपाय:\n• 1–2 गिलास पानी पिएँ और कुछ देर स्क्रीन से दूर रहें।\n• शांत कमरे में आँखें बंद करके आराम करें।\n• माथे पर हल्के हाथ से बाम या तेल की मालिश करें।" },
+  { keys: ["बदन दर्द", "थकान", "body pain", "दर्द", "कमर"], ans: "बदन दर्द व थकान का उपाय:\n• गुनगुने पानी से नहाएँ या गर्म पानी से सिकाई करें।\n• रात को हल्दी वाला गुनगुना दूध पिएँ और हल्की स्ट्रेचिंग करें।\n• 7–8 घंटे पूरी नींद लें।" },
+  { keys: ["पेट दर्द", "गैस", "एसिडिटी", "stomach"], ans: "पेट दर्द / गैस का उपाय:\n• 1 चम्मच अजवाइन + चुटकी काला नमक गुनगुने पानी से लें।\n• सौंफ या जीरे का गुनगुना पानी पिएँ और हल्का खाना खाएँ।" },
+  { keys: ["गला", "बुखार", "fever", "throat"], ans: "गले की खराश / हल्के बुखार में:\n• गुनगुने पानी में थोड़ा नमक डालकर गरारे करें।\n• खूब पानी पिएँ और पूरा आराम करें।\n(तेज़ बुखार या साँस में दिक्कत हो तो तुरंत डॉक्टर को दिखाएँ।)" },
+  { keys: ["फिटनेस", "वज़न", "डाइट", "body", "diet"], ans: "देसी फिटनेस और ताकत के लिए डाइट:\n• सुबह: भुने चने, गुड़ और केले।\n• दिन में: भुना सत्तू, घर का खाना और पूरा पानी।\n• रात को: गुनगुना दूध या खजूर।\n• रोज़: पुश-अप्स, स्क्वाट्स, दौड़/साइकिलिंग और 7–8 घंटे नींद।" }
 ];
 
-function speak(text) {
+function speak(text, audioPath = null) {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  if (audioPath) {
+    currentAudio = new Audio(audioPath);
+    currentAudio.onended = () => {
+      if (isAutoListen) startListening(true);
+    };
+    currentAudio.onerror = () => speakFallback(text);
+    currentAudio.play().catch(() => speakFallback(text));
+    return;
+  }
+
+  speakFallback(text);
+}
+
+function speakFallback(text) {
   if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
+  const utterance = new SpeechSynthesisUtterance(text.replace(/[•|\n]/g, " "));
   utterance.lang = "hi-IN";
   utterance.onend = () => {
     if (isAutoListen) startListening(true);
@@ -148,14 +222,20 @@ function speak(text) {
   window.speechSynthesis.speak(utterance);
 }
 
-function getReply(command) {
+function getReplyObj(command) {
   const q = command.toLowerCase().trim();
   for (const item of qaBank) {
     if (item.keys.some(k => q.includes(k))) {
-      return typeof item.ans === "function" ? item.ans() : item.ans;
+      return {
+        text: typeof item.ans === "function" ? item.ans() : item.ans,
+        audio: item.audio || null
+      };
     }
   }
-  return "यह सवाल मेरे बैंक में नहीं है। पर्यायवाची, विलोम, टेंस या क्विज़ पूछो।";
+  return {
+    text: "यह सवाल अभी बैंक में नहीं है। आप पढ़ाई (पर्यायवाची, विलोम, संधि, समास, अलंकार, टेंस, वर्ब, मैथ, विज्ञान, जीके), रैप/हरियाणवी, मोटिवेशन या देसी उपाय (जुकाम, सिरदर्द, बदन दर्द, पेट दर्द, गला, फिटनेस) पूछ सकते हैं।",
+    audio: null
+  };
 }
 
 function handleCommand(command) {
@@ -165,9 +245,9 @@ function handleCommand(command) {
   if (!clean) return;
 
   status.innerText = "तुमने कहा: " + clean;
-  const answer = getReply(clean);
-  replyEl.innerText = answer;
-  speak(answer);
+  const result = getReplyObj(clean);
+  replyEl.innerText = result.text;
+  speak(result.text, result.audio);
 }
 
 function handleText() {
@@ -181,7 +261,13 @@ function stopListening() {
   if (recognition) {
     try { recognition.stop(); } catch (_) {}
   }
-  window.speechSynthesis.cancel();
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
   document.getElementById("status").innerText = "रोक दिया गया।";
 }
 
@@ -191,7 +277,7 @@ function startListening(fromAuto = false) {
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    status.innerText = "इस ब्राउज़र में माइक API नहीं है, नीचे लिखकर भेजें।";
+    status.innerText = "इस ब्राउज़र में माइक नहीं चल रहा, नीचे लिखकर भेजें।";
     return;
   }
 
