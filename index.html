@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+< lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AADI AI</title>
+
+<style>
+body {
+  margin: 0;
+  background: #080d1c;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 {
+  color: #00eaff;
+  margin-top: 45px;
+}
+.circle {
+  width: 180px;
+  height: 180px;
+  border: 4px solid #00eaff;
+  border-radius: 50%;
+  margin: 65px auto 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  box-shadow: 0 0 25px #00eaff;
+}
+button {
+  background: #00cfff;
+  color: #00101c;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  font-size: 18px;
+  margin: 10px;
+}
+#status {
+  color: #00eaff;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<>
+
+<h1> AADI AI </h1>
+<p>Your Personal AI Assistant</p>
+
+<div class="circle">AADI</div>
+
+<button onclick="startListening()">🎤 बोलो AADI</button>
+
+<p id="status">मैं तैयार हूँ!</p>
+
+<script> AbortController<script>
+function startListening() {
+    const status = document.getElementById("status");
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        status.innerText =
+            "ERROR: इस ब्राउज़र में Speech Recognition उपलब्ध नहीं है।";
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "hi-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = function () {
+        status.innerText = "AADI सुन रहा है... बोलिए!";
+    };
+
+    recognition.onresult = function (event) {
+        const command =
+            event.results[0][0].transcript;
+
+        status.innerText = "तुमने कहा: " + command;
+    };
+
+    recognition.onerror = function (event) {
+        status.innerText =
+            "MIC ERROR: " + event.error;
+    };
+
+    recognition.onend = function () {
+        console.log("Listening बंद हुआ");
+    };
+
+    try {
+        recognition.start();
+    } catch (error) {
+        status.innerText =
+            "ERROR: " + error.message;
+    }
+}
+</script>
