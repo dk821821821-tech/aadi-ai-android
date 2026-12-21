@@ -36,11 +36,11 @@ button {
   background: #00cfff;
   color: #00101c;
   border: none;
-  padding: 14px 28px;
+  padding: 14px 26px;
   border-radius: 30px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
-  margin: 8px;
+  margin: 6px;
   cursor: pointer;
 }
 .row {
@@ -81,7 +81,10 @@ input {
 
 <div class="circle">RADHA</div>
 
-<button onclick="startListening()">🎤 बोलो RADHA</button>
+<div>
+  <button onclick="startListening()">🎤 बोलो RADHA</button>
+  <button onclick="stopListening()">⏹ रोको</button>
+</div>
 
 <div class="row">
   <input id="msgInput" type="text" placeholder="यहाँ लिखकर भी पूछ सकते हैं...">
@@ -92,18 +95,27 @@ input {
 <p id="reply"></p>
 
 <script>
+let recognition = null;
+let isAutoListen = false;
+
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "hi-IN";
+  utterance.onend = () => {
+    if (isAutoListen) startListening(true);
+  };
   window.speechSynthesis.speak(utterance);
 }
 
 function getReply(command) {
   const q = command.toLowerCase().trim();
+  if (q.includes("ठीक") || q.includes("हाल") || q.includes("कैसे")) {
+    return "मैं बिल्कुल ठीक हूँ! आप कैसे हो?";
+  }
   if (q.includes("नमस्ते") || q.includes("hello") || q.includes("hi")) {
-    return "नमस्ते! मैं राधा हूँ, बताइए मैं क्या मदद करूँ?";
+    return "नमस्ते! मैं राधा हूँ, बताइए क्या मदद करूँ?";
   }
   if (q.includes("नाम")) {
     return "मेरा नाम राधा एआई है।";
@@ -111,7 +123,10 @@ function getReply(command) {
   if (q.includes("टाइम") || q.includes("समय")) {
     return "अभी " + new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" }) + " हुआ है।";
   }
-  return "मैंने सुना: " + command;
+  if (q.includes("मज़ाक") || q.includes("joke")) {
+    return "कोडर की सबसे बड़ी दुआ: कोड एक बार में चल जाए और बग छुट्टी पर हो!";
+  }
+  return "मैंने सुना: " + command + "। इसके बारे में और बताइए।";
 }
 
 function handleCommand(command) {
@@ -131,7 +146,16 @@ function handleText() {
   input.value = "";
 }
 
-function startListening() {
+function stopListening() {
+  isAutoListen = false;
+  if (recognition) {
+    try { recognition.stop(); } catch (_) {}
+  }
+  window.speechSynthesis.cancel();
+  document.getElementById("status").innerText = "रोक दिया गया।";
+}
+
+function startListening(fromAuto = false) {
   const status = document.getElementById("status");
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -141,7 +165,9 @@ function startListening() {
     return;
   }
 
-  const recognition = new SpeechRecognition();
+  if (!fromAuto) isAutoListen = true;
+
+  recognition = new SpeechRecognition();
   recognition.lang = "hi-IN";
   recognition.continuous = false;
   recognition.interimResults = false;
@@ -156,7 +182,12 @@ function startListening() {
   };
 
   recognition.onerror = function (event) {
-    status.innerText = "MIC ERROR: " + event.error + " (नीचे लिखकर भी टेस्ट कर सकते हैं)";
+    if (event.error === "no-speech" && isAutoListen) {
+      startListening(true);
+      return;
+    }
+    isAutoListen = false;
+    status.innerText = "MIC ERROR: " + event.error;
   };
 
   try {
