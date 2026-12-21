@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-< lang="hi">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AADI AI</title>
+<title>RADHA AI</title>
 
 <style>
 body {
@@ -12,95 +12,159 @@ body {
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
+  padding: 0 16px 40px;
 }
 h1 {
   color: #00eaff;
-  margin-top: 45px;
+  margin-top: 40px;
+  margin-bottom: 6px;
 }
 .circle {
-  width: 180px;
-  height: 180px;
+  width: 170px;
+  height: 170px;
   border: 4px solid #00eaff;
   border-radius: 50%;
-  margin: 65px auto 30px;
+  margin: 40px auto 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 35px;
+  font-size: 32px;
+  font-weight: bold;
   box-shadow: 0 0 25px #00eaff;
 }
 button {
   background: #00cfff;
   color: #00101c;
   border: none;
-  padding: 15px 35px;
+  padding: 14px 28px;
   border-radius: 30px;
-  font-size: 18px;
-  margin: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  margin: 8px;
+  cursor: pointer;
+}
+.row {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+input {
+  width: 240px;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 24px;
+  border: 1px solid #00eaff;
+  background: #101933;
+  color: white;
+  font-size: 16px;
+  outline: none;
 }
 #status {
   color: #00eaff;
-  margin-top: 25px;
+  margin-top: 22px;
+  font-size: 17px;
+}
+#reply {
+  color: #d8faff;
+  margin-top: 12px;
+  font-size: 16px;
 }
 </style>
 </head>
 
-<>
+<body>
 
-<h1> AADI AI </h1>
+<h1>RADHA AI</h1>
 <p>Your Personal AI Assistant</p>
 
-<div class="circle">AADI</div>
+<div class="circle">RADHA</div>
 
-<button onclick="startListening()">🎤 बोलो AADI</button>
+<button onclick="startListening()">🎤 बोलो RADHA</button>
+
+<div class="row">
+  <input id="msgInput" type="text" placeholder="यहाँ लिखकर भी पूछ सकते हैं...">
+  <button onclick="handleText()">भेजो</button>
+</div>
 
 <p id="status">मैं तैयार हूँ!</p>
+<p id="reply"></p>
 
-<script> AbortController<script>
+<script>
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "hi-IN";
+  window.speechSynthesis.speak(utterance);
+}
+
+function getReply(command) {
+  const q = command.toLowerCase().trim();
+  if (q.includes("नमस्ते") || q.includes("hello") || q.includes("hi")) {
+    return "नमस्ते! मैं राधा हूँ, बताइए मैं क्या मदद करूँ?";
+  }
+  if (q.includes("नाम")) {
+    return "मेरा नाम राधा एआई है।";
+  }
+  if (q.includes("टाइम") || q.includes("समय")) {
+    return "अभी " + new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" }) + " हुआ है।";
+  }
+  return "मैंने सुना: " + command;
+}
+
+function handleCommand(command) {
+  const status = document.getElementById("status");
+  const replyEl = document.getElementById("reply");
+  if (!command) return;
+
+  status.innerText = "तुमने कहा: " + command;
+  const answer = getReply(command);
+  replyEl.innerText = answer;
+  speak(answer);
+}
+
+function handleText() {
+  const input = document.getElementById("msgInput");
+  handleCommand(input.value);
+  input.value = "";
+}
+
 function startListening() {
-    const status = document.getElementById("status");
+  const status = document.getElementById("status");
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    const SpeechRecognition =
-        window.SpeechRecognition ||
-        window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    status.innerText = "इस ब्राउज़र में माइक API नहीं है, नीचे लिखकर भेजें।";
+    return;
+  }
 
-    if (!SpeechRecognition) {
-        status.innerText =
-            "ERROR: इस ब्राउज़र में Speech Recognition उपलब्ध नहीं है।";
-        return;
-    }
+  const recognition = new SpeechRecognition();
+  recognition.lang = "hi-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
 
-    const recognition = new SpeechRecognition();
+  recognition.onstart = function () {
+    status.innerText = "राधा सुन रही है... बोलिए!";
+  };
 
-    recognition.lang = "hi-IN";
-    recognition.continuous = false;
-    recognition.interimResults = false;
+  recognition.onresult = function (event) {
+    const command = event.results[0][0].transcript;
+    handleCommand(command);
+  };
 
-    recognition.onstart = function () {
-        status.innerText = "AADI सुन रहा है... बोलिए!";
-    };
+  recognition.onerror = function (event) {
+    status.innerText = "MIC ERROR: " + event.error + " (नीचे लिखकर भी टेस्ट कर सकते हैं)";
+  };
 
-    recognition.onresult = function (event) {
-        const command =
-            event.results[0][0].transcript;
-
-        status.innerText = "तुमने कहा: " + command;
-    };
-
-    recognition.onerror = function (event) {
-        status.innerText =
-            "MIC ERROR: " + event.error;
-    };
-
-    recognition.onend = function () {
-        console.log("Listening बंद हुआ");
-    };
-
-    try {
-        recognition.start();
-    } catch (error) {
-        status.innerText =
-            "ERROR: " + error.message;
-    }
+  try {
+    recognition.start();
+  } catch (error) {
+    status.innerText = "ERROR: " + error.message;
+  }
 }
 </script>
+</body>
+</html>
