@@ -15,23 +15,51 @@ body {
   color: #ffffff;
   font-family: Arial, sans-serif;
   text-align: center;
-  padding: 0 14px 48px;
+  padding: 0 12px 48px;
+}
+.top-menu-wrap {
+  margin-top: 14px;
+}
+.menu-toggle-btn {
+  background: #00cfff;
+  color: #00101c;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.menu-drawer {
+  display: none;
+  max-width: 540px;
+  margin: 8px auto 0;
+  background: #101933;
+  border: 1px solid #00eaff;
+  border-radius: 14px;
+  padding: 8px;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.menu-drawer.open {
+  display: flex;
 }
 h1 {
   color: #00eaff;
-  margin: 22px 0 4px;
+  margin: 14px 0 4px;
 }
 .sub {
   color: #9beeff;
-  font-size: 13px;
+  font-size: 12.5px;
   margin: 0;
 }
 .circle {
-  width: 124px;
-  height: 124px;
+  width: 120px;
+  height: 120px;
   border: 4px solid #00eaff;
   border-radius: 50%;
-  margin: 16px auto 14px;
+  margin: 14px auto 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,11 +71,11 @@ button {
   background: #00cfff;
   color: #00101c;
   border: none;
-  padding: 9px 15px;
+  padding: 8px 13px;
   border-radius: 30px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: bold;
-  margin: 3px;
+  margin: 2px;
   cursor: pointer;
 }
 button.secondary {
@@ -60,60 +88,48 @@ button.danger {
   color: #ff9ab8;
   border: 1px solid #ff5c8a;
 }
-.row {
-  margin-top: 8px;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-input, select, textarea {
-  padding: 10px 14px;
-  border-radius: 18px;
-  border: 1px solid #00eaff;
-  background: #101933;
-  color: #ffffff;
-  font-size: 14px;
-  outline: none;
-}
-input {
-  width: 240px;
-  max-width: 100%;
-}
-.nav-bar {
-  margin: 10px auto 0;
-  max-width: 680px;
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
 .nav-btn.active {
   background: #00eaff;
   color: #00101c;
   box-shadow: 0 0 12px rgba(0, 234, 255, 0.55);
 }
-.chips {
-  margin: 10px auto 0;
-  max-width: 480px;
+.row {
+  margin-top: 8px;
   display: flex;
   justify-content: center;
   gap: 6px;
   flex-wrap: wrap;
-  max-height: 92px;
-  overflow: hidden;
-  transition: max-height 0.25s ease;
 }
-.chips.expanded {
-  max-height: 440px;
+input, select, textarea {
+  padding: 9px 13px;
+  border-radius: 18px;
+  border: 1px solid #00eaff;
+  background: #101933;
+  color: #ffffff;
+  font-size: 13.5px;
+  outline: none;
+}
+input {
+  width: 230px;
+  max-width: 100%;
+}
+.chips {
+  margin: 10px auto 0;
+  max-width: 540px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
 }
 .chip {
   background: #132244;
   color: #9beeff;
   border: 1px solid #00eaff;
-  padding: 6px 10px;
-  border-radius: 18px;
-  font-size: 12px;
+  padding: 6px 4px;
+  border-radius: 14px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .chip.extra-chip {
   display: none;
@@ -124,10 +140,14 @@ input {
 .toggle-wrap {
   margin-top: 6px;
 }
+#moreChipsBtn {
+  padding: 5px 14px;
+  font-size: 12px;
+}
 #status {
   color: #00eaff;
-  margin-top: 12px;
-  font-size: 14px;
+  margin-top: 10px;
+  font-size: 13.5px;
   min-height: 20px;
 }
 #errorBox {
@@ -236,29 +256,32 @@ audio, video, iframe {
 
 <body>
 
+<div class="top-menu-wrap">
+  <button type="button" class="menu-toggle-btn" onclick="toggleMenuDrawer()">☰ MENU</button>
+  <div class="menu-drawer" id="menuDrawer">
+    <button type="button" class="nav-btn active" data-sec="home" onclick="openSection('home')">होम</button>
+    <button type="button" class="nav-btn" data-sec="study" onclick="openSection('study')">स्टडी</button>
+    <button type="button" class="nav-btn" data-sec="music" onclick="openSection('music')">म्यूजिक/रैप</button>
+    <button type="button" class="nav-btn" data-sec="health" onclick="openSection('health')">हेल्थ</button>
+    <button type="button" class="nav-btn" data-sec="offline" onclick="openSection('offline')">ऑफलाइन</button>
+    <button type="button" class="nav-btn" data-sec="data" onclick="openSection('data')">डेटा</button>
+    <button type="button" class="nav-btn" data-sec="settings" onclick="openSection('settings')">सेटिंग्स</button>
+  </div>
+</div>
+
 <h1>RADHA AI</h1>
 <p class="sub">पढ़ाई • रैप & म्यूज़िक • हेल्थ • ऑफ़लाइन वर्ल्ड • डेटा • सेटिंग्स</p>
 
 <div class="circle" id="radhaCircle">RADHA</div>
 
-<div class="nav-bar">
-  <button type="button" class="nav-btn active" data-sec="home" onclick="openSection('home')">होम</button>
-  <button type="button" class="nav-btn" data-sec="study" onclick="openSection('study')">स्टडी</button>
-  <button type="button" class="nav-btn" data-sec="music" onclick="openSection('music')">म्यूजिक और रैप</button>
-  <button type="button" class="nav-btn" data-sec="health" onclick="openSection('health')">हेल्थ</button>
-  <button type="button" class="nav-btn" data-sec="offline" onclick="openSection('offline')">ऑफलाइन वर्ल्ड</button>
-  <button type="button" class="nav-btn" data-sec="data" onclick="openSection('data')">डेटा</button>
-  <button type="button" class="nav-btn" data-sec="settings" onclick="openSection('settings')">सेटिंग्स</button>
-</div>
-
 <div class="row">
   <button type="button" onclick="startListening()">🎤 बोलो RADHA</button>
   <button type="button" class="secondary" onclick="stopListening()">⏹ रोको</button>
-  <button type="button" class="secondary" onclick="toggleAutoListenBtn()" id="autoListenBtn">ऑटो माइक: बंद</button>
+  <button type="button" class="secondary" onclick="toggleAutoListenBtn()" id="autoListenBtn">ऑटो: बंद</button>
 </div>
 
 <div class="row">
-  <input id="msgInput" type="text" placeholder="सवाल या कमांड लिखें (जैसे: स्टडी खोलो)..." onkeydown="if(event.key==='Enter') handleText()">
+  <input id="msgInput" type="text" placeholder="सवाल या कमांड लिखें..." onkeydown="if(event.key==='Enter') handleText()">
   <button type="button" onclick="handleText()">भेजो</button>
 </div>
 
@@ -268,16 +291,24 @@ audio, video, iframe {
   <button type="button" class="chip" onclick="handleCommand('संधि और समास')">संधि/समास</button>
   <button type="button" class="chip" onclick="handleCommand('टेंस')">टेंस</button>
   <button type="button" class="chip" onclick="handleCommand('verb forms')">वर्ब्स</button>
+
   <button type="button" class="chip" onclick="handleCommand('मैथ सूत्र')">मैथ सूत्र</button>
   <button type="button" class="chip" onclick="handleCommand('विज्ञान सूत्र')">विज्ञान</button>
   <button type="button" class="chip" onclick="handleCommand('जीके')">जीके</button>
-  <button type="button" class="chip" onclick="handleCommand('रैप टिप्स')">रैप/म्यूज़िक</button>
+  <button type="button" class="chip" onclick="handleCommand('रैप टिप्स')">रैप/बीट</button>
   <button type="button" class="chip" onclick="handleCommand('हरियाणवी शब्द')">हरियाणवी</button>
-  <button type="button" class="chip extra-chip" onclick="handleCommand('मोटिवेशन')">मोटिवेशन</button>
-  <button type="button" class="chip extra-chip" onclick="handleCommand('जुकाम इलाज')">जुकाम</button>
-  <button type="button" class="chip extra-chip" onclick="handleCommand('सिरदर्द इलाज')">सिरदर्द</button>
-  <button type="button" class="chip extra-chip" onclick="handleCommand('पेट दर्द')">पेट दर्द</button>
-  <button type="button" class="chip extra-chip" onclick="handleCommand('फिटनेस डाइट')">फिटनेस</button>
+
+  <button type="button" class="chip" onclick="handleCommand('मोटिवेशन')">मोटिवेशन</button>
+  <button type="button" class="chip" onclick="handleCommand('जुकाम इलाज')">जुकाम</button>
+  <button type="button" class="chip" onclick="handleCommand('सिरदर्द इलाज')">सिरदर्द</button>
+  <button type="button" class="chip" onclick="handleCommand('पेट दर्द')">पेट दर्द</button>
+  <button type="button" class="chip" onclick="handleCommand('फिटनेस डाइट')">फिटनेस</button>
+
+  <button type="button" class="chip extra-chip" onclick="handleCommand('मुहावरे')">मुहावरे</button>
+  <button type="button" class="chip extra-chip" onclick="handleCommand('अलंकार')">अलंकार</button>
+  <button type="button" class="chip extra-chip" onclick="handleCommand('त्रिकोणमिति')">त्रिकोणमिति</button>
+  <button type="button" class="chip extra-chip" onclick="handleCommand('english')">इंग्लिश</button>
+  <button type="button" class="chip extra-chip" onclick="handleCommand('टाइम')">समय</button>
 </div>
 
 <div class="toggle-wrap">
@@ -291,7 +322,7 @@ audio, video, iframe {
 <!-- HOME -->
 <section id="sec-home" class="section active">
   <h2>होम — RADHA AI</h2>
-  <p class="media-meta">वॉइस कमांड उदाहरण: "RADHA, स्टडी खोलो", "RADHA, गाना चलाओ", "RADHA, मेरा म्यूजिक दिखाओ", "RADHA, होम पर जाओ"।</p>
+  <p class="media-meta">वॉइस कमांड: "RADHA, स्टडी खोलो", "RADHA, गाना चलाओ", "RADHA, होम पर जाओ"।</p>
   <div class="grid-2">
     <div class="card">
       <strong>ऑफलाइन लाइब्रेरी</strong>
@@ -316,7 +347,6 @@ audio, video, iframe {
     <button type="button" class="secondary" onclick="handleCommand('विज्ञान सूत्र')">विज्ञान</button>
     <button type="button" class="secondary" onclick="handleCommand('जीके')">सामान्य ज्ञान</button>
   </div>
-  <p class="media-meta">किसी भी विषय पर ऊपर सर्च बॉक्स से सवाल पूछें या बोलें।</p>
 </section>
 
 <!-- MUSIC & RAP + YOUTUBE -->
@@ -331,7 +361,7 @@ audio, video, iframe {
     <strong>रैप बोल सुधारक (लोकल)</strong>
     <textarea id="rapDraft" rows="3" style="width:100%; margin-top:8px;" placeholder="यहाँ अपनी रैप लाइन लिखें..."></textarea>
     <div class="row">
-      <button type="button" onclick="improveRapDraft()">बोल सुधारो और फीडबैक लो</button>
+      <button type="button" onclick="improveRapDraft()">बोल सुधारो</button>
     </div>
     <p id="rapFeedback" class="media-meta"></p>
   </div>
@@ -346,7 +376,6 @@ audio, video, iframe {
       <button type="button" class="secondary" onclick="loadYouTubeEmbed()">प्लेयर में लगाओ</button>
     </div>
     <div id="ytEmbedWrap"></div>
-    <p id="ytNote" class="media-meta">इंटरनेट न होने पर नीचे ऑफलाइन वर्ल्ड से MP3/MP4 चलाएँ।</p>
   </div>
 </section>
 
@@ -359,13 +388,12 @@ audio, video, iframe {
     <button type="button" class="secondary" onclick="handleCommand('पेट दर्द')">पेट दर्द</button>
     <button type="button" class="secondary" onclick="handleCommand('फिटनेस डाइट')">फिटनेस डाइट</button>
   </div>
-  <p class="media-meta">यह सामान्य घरेलू जानकारी है। तेज़ बुखार, साँस में तकलीफ या लगातार दर्द होने पर डॉक्टर से सलाह लें।</p>
+  <p class="media-meta">यह सामान्य घरेलू जानकारी है। तेज़ बुखार या गंभीर लक्षण में डॉक्टर से सलाह लें।</p>
 </section>
 
 <!-- OFFLINE WORLD -->
 <section id="sec-offline" class="section">
   <h2>ऑफलाइन वर्ल्ड (IndexedDB — MP3 और MP4)</h2>
-
   <div class="row">
     <label class="chip" style="cursor:pointer; padding:10px 14px; font-size:13px;">
       🎵 फोन से MP3 गाने जोड़ें
@@ -376,15 +404,13 @@ audio, video, iframe {
       <input id="videoPicker" type="file" accept="video/*,.mp4,.webm,.mov,.mkv,.3gp" multiple style="display:none;" onchange="handleMediaPick(event, 'video')">
     </label>
   </div>
-
   <div class="row">
-    <input id="categoryInput" type="text" placeholder="नई कैटेगरी (जैसे: रैप, देसी, क्लास 10)">
+    <input id="categoryInput" type="text" placeholder="नई कैटेगरी (जैसे: रैप, देसी)">
     <button type="button" class="secondary" onclick="addCategory()">कैटेगरी जोड़ो</button>
     <select id="categoryFilter" onchange="renderMedia()">
       <option value="ALL">सभी कैटेगरी</option>
     </select>
   </div>
-
   <div class="row">
     <input id="mediaSearch" type="text" placeholder="गाना या वीडियो सर्च करें..." oninput="renderMedia()">
     <button type="button" class="secondary" onclick="playPrevMedia()">⏮ पिछला</button>
@@ -392,13 +418,11 @@ audio, video, iframe {
     <button type="button" class="secondary" onclick="playNextMedia()">⏭ अगला</button>
     <button type="button" class="secondary" id="loopBtn" onclick="toggleLoop()">🔁 लूप: बंद</button>
   </div>
-
   <div id="playerStage">
     <p id="nowPlayingText" class="media-meta">कोई मीडिया नहीं चल रहा।</p>
     <audio id="offlineAudio" controls style="display:none;"></audio>
     <video id="offlineVideo" controls playsinline style="display:none; max-height:300px;"></video>
   </div>
-
   <div class="grid-2" style="margin-top:12px;">
     <div class="card">
       <strong>ऑफलाइन गाने (MP3)</strong>
@@ -416,34 +440,29 @@ audio, video, iframe {
   <h2>डेटा और कनेक्शन स्थिति</h2>
   <p>कनेक्शन: <span class="badge" id="netBadge">जाँच हो रही है...</span></p>
   <p class="media-meta" id="storageEstimate">स्टोरेज जानकारी लोड हो रही है...</p>
-  <p class="media-meta">नोट: सामान्य HTML वेबसाइट आपके सिम/मोबाइल डेटा का बचा हुआ MB/GB बैलेंस सीधे नहीं पढ़ सकती। यह सेक्शन केवल ऑनलाइन/ऑफलाइन स्थिति और ब्राउज़र स्टोरेज दिखाता है।</p>
+  <p class="media-meta">सामान्य HTML वेबसाइट सिम का बचा हुआ मोबाइल डेटा बैलेंस सीधे नहीं पढ़ सकती।</p>
 </section>
 
 <!-- SETTINGS -->
 <section id="sec-settings" class="section">
   <h2>सेटिंग्स</h2>
-
   <div class="setting-row">
     <span>हिंदी आवाज़ चुनें</span>
     <select id="voiceSelect" onchange="saveSettings()"></select>
   </div>
-
   <div class="setting-row">
-    <span>आवाज़ की गति (Rate): <strong id="rateVal">1.0</strong></span>
+    <span>आवाज़ की गति: <strong id="rateVal">1.0</strong></span>
     <input id="rateRange" type="range" min="0.7" max="1.4" step="0.1" value="1.0" oninput="document.getElementById('rateVal').innerText=this.value; saveSettings();">
   </div>
-
   <div class="setting-row">
-    <span>कस्टम आवाज़ फ़ाइल (वैकल्पिक, जैसे <code>audio/radha-reply.mp3</code>)</span>
+    <span>कस्टम आवाज़ फ़ाइल</span>
     <input id="customVoiceUrl" type="text" placeholder="audio/radha-reply.mp3" onchange="saveSettings()">
   </div>
-
   <div class="row">
     <button type="button" class="secondary" onclick="testVoice()">आवाज़ टेस्ट करें</button>
     <button type="button" class="secondary" onclick="checkMicPermissionHint()">माइक सेटिंग जांचें</button>
   </div>
-
-  <p class="media-meta" style="margin-top:10px;">ऑनलाइन AI के लिए सुरक्षित बैकएंड/प्रॉक्सी जरूरी है — API Key को कभी HTML में न डालें।</p>
+  <p class="media-meta">ऑनलाइन AI के लिए सुरक्षित बैकएंड जरूरी है; API Key HTML में न डालें।</p>
 </section>
 
 <script>
@@ -462,51 +481,44 @@ let isAutoListen = false;
 let voicesCache = [];
 let activeObjectUrl = null;
 
-const settings = {
-  voiceURI: "",
-  rate: 1.0,
-  customVoiceUrl: ""
-};
+const settings = { voiceURI: "", rate: 1.0, customVoiceUrl: "" };
 
 const qaBank = [
   { keys: ["नमस्ते", "hello", "hi", "हेल्लो", "हलो"], ans: "नमस्ते! मैं राधा हूँ। पढ़ाई, रैप, मोटिवेशन, ऑफ़लाइन वर्ल्ड या घरेलू उपाय के बारे में पूछो।" },
   { keys: ["नाम"], ans: "मेरा नाम राधा एआई है।" },
-  { keys: ["ठीक", "हाल", "कैसे"], ans: "मैं बिल्कुल ठीक हूँ! आज पढ़ाई, म्यूज़िक या सेहत में से क्या करना है?" },
+  { keys: ["ठीक", "हाल", "कैसे"], ans: "मैं बिल्कुल ठीक हूँ!" },
   { keys: ["टाइम", "समय"], ans: () => "अभी " + new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" }) + " हुआ है।" },
-  { keys: ["पर्यायवाची"], ans: "प्रमुख पर्यायवाची शब्द:\n• जल: पानी, नीर, सलिल, तोय, वारि\n• सूर्य: सूरज, रवि, भानु, दिनकर, दिवाकर\n• हवा: पवन, वायु, समीर, अनिल\n• अग्नि: आग, अनल, पावक, दहन\n• आकाश: गगन, नभ, अम्बर, व्योम\n• पृथ्वी: धरती, भू, भूमि, वसुधा, धरा" },
-  { keys: ["विलोम"], ans: "प्रमुख विलोम शब्द:\n• दिन - रात | सच - झूठ | प्रकाश - अंधेरा\n• कठिन - सरल | जीत - हार | सुख - दुख\n• जीवन - मृत्यु | नवीन - प्राचीन | अच्छा - बुरा" },
-  { keys: ["मुहावरे", "मुहावरा"], ans: "महत्वपूर्ण मुहावरे:\n• अंधे की लाठी - एकमात्र सहारा\n• ईद का चाँद होना - बहुत दिनों बाद दिखना\n• कमर कसना - पक्का इरादा कर लेना\n• नौ दो ग्यारह होना - भाग जाना" },
-  { keys: ["समास", "संधि"], ans: "संधि (3 प्रकार): स्वर, व्यंजन, विसर्ग।\nसमास (6 प्रकार): अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु, द्वंद्व, बहुव्रीहि।" },
-  { keys: ["अलंकार", "रस", "छंद"], ans: "मुख्य अलंकार: अनुप्रास, यमक, उपमा, रूपक।\nप्रमुख रस: शृंगार, वीर, करुण, हास्य, रौद्र, शांत।" },
-  { keys: ["टेंस", "tense"], ans: "टेंस 3 प्रकार: Present, Past, Future।\n• Present Indefinite: Sub + V1(s/es) + Obj\n• Present Continuous: Sub + is/am/are + V1+ing + Obj\n• Past Indefinite: Sub + V2 + Obj" },
-  { keys: ["verb", "वर्ब", "क्रिया"], ans: "Verb Forms:\n• Go - Went - Gone\n• Come - Came - Come\n• Write - Wrote - Written\n• Speak - Spoke - Spoken" },
-  { keys: ["english", "इंग्लिश", "vocabulary", "शब्द", "grammar"], ans: "English सुधारने का तरीका:\n• रोज़ 5 नए शब्द + वाक्य बोलें।\n• Omniscient = सब जानने वाला।\n• Synonyms: Big = Large, Fast = Quick।" },
-  { keys: ["मैथ", "math", "गणित", "सूत्र", "formula"], ans: "मैथ सूत्र:\n• (a+b)² = a²+2ab+b²\n• (a-b)² = a²-2ab+b²\n• a²-b² = (a+b)(a-b)\n• साधारण ब्याज = (P×R×T)/100" },
-  { keys: ["त्रिकोणमिति", "trigonometry", "sin", "cos", "tan"], ans: "sin θ = लंब/कर्ण | cos θ = आधार/कर्ण | tan θ = लंब/आधार। sin²θ + cos²θ = 1।" },
-  { keys: ["विज्ञान", "science", "भौतिक", "रसायन", "जीव"], ans: "पानी: H₂O | नमक: NaCl | ओम नियम: V = I×R | बल: F = m×a।" },
-  { keys: ["जीके", "gk", "सामान्य ज्ञान", "भारत"], ans: "भारत की राजधानी नई दिल्ली है। कुल 28 राज्य हैं। संविधान 26 जनवरी 1950 को लागू हुआ।" },
-  { keys: ["रैप", "rap", "बीट", "beat", "hip hop", "गाना", "म्यूज़िक"], ans: "रैप टिप्स:\n• Intro → Verse 1 → Hook → Verse 2 → Outro\n• BPM: 85–95 (बूम-बैप) या 120–140 (मॉडर्न)\n• अपनी असली कहानी और साफ़ पंच लिखें।" },
-  { keys: ["हरियाणवी", "haryanvi", "बोली"], ans: "हरियाणवी शब्द: ठाठ, रुक्का, धाक, बाज़, खड़क, भाईचारा, मैदान।" },
+  { keys: ["पर्यायवाची"], ans: "जल: पानी, नीर, सलिल | सूर्य: सूरज, रवि, भानु | हवा: पवन, वायु, समीर | अग्नि: आग, अनल, पावक।" },
+  { keys: ["विलोम"], ans: "दिन-रात | सच-झूठ | प्रकाश-अंधेरा | कठिन-सरल | जीत-हार।" },
+  { keys: ["मुहावरे", "मुहावरा"], ans: "अंधे की लाठी - एकमात्र सहारा | ईद का चाँद - बहुत दिनों बाद दिखना | कमर कसना - पक्का इरादा।" },
+  { keys: ["समास", "संधि"], ans: "संधि: स्वर, व्यंजन, विसर्ग। समास: अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु, द्वंद्व, बहुव्रीहि।" },
+  { keys: ["अलंकार", "रस", "छंद"], ans: "मुख्य अलंकार: अनुप्रास, यमक, उपमा, रूपक। रस: शृंगार, वीर, करुण, हास्य, रौद्र, शांत।" },
+  { keys: ["टेंस", "tense"], ans: "Present, Past, Future। Present Indefinite: Sub + V1(s/es) + Obj।" },
+  { keys: ["verb", "वर्ब", "क्रिया"], ans: "Go-Went-Gone | Come-Came-Come | Write-Wrote-Written | Speak-Spoke-Spoken।" },
+  { keys: ["english", "इंग्लिश", "vocabulary"], ans: "रोज़ 5 नए शब्द और वाक्य बोलें। Omniscient = सब जानने वाला।" },
+  { keys: ["मैथ", "math", "गणित", "सूत्र"], ans: "(a+b)² = a²+2ab+b² | (a-b)² = a²-2ab+b² | a²-b² = (a+b)(a-b)।" },
+  { keys: ["त्रिकोणमिति", "trigonometry"], ans: "sin θ = लंब/कर्ण | cos θ = आधार/कर्ण | tan θ = लंब/आधार।" },
+  { keys: ["विज्ञान", "science"], ans: "पानी: H₂O | नमक: NaCl | ओम नियम: V = I×R | बल: F = m×a।" },
+  { keys: ["जीके", "gk"], ans: "भारत की राजधानी नई दिल्ली है। कुल 28 राज्य हैं। संविधान 26 जनवरी 1950 को लागू हुआ।" },
+  { keys: ["रैप", "rap", "बीट", "म्यूज़िक"], ans: "Intro → Verse 1 → Hook → Verse 2 → Outro। अपनी असली कहानी और साफ़ पंच लिखें।" },
+  { keys: ["हरियाणवी", "haryanvi"], ans: "ठाठ, रुक्का, धाक, बाज़, खड़क, भाईचारा, मैदान।" },
   { keys: ["मोटिवेशन", "motivation", "2030"], ans: "2030 विज़न: रोज़ की पढ़ाई, मेहनत, फिटनेस और म्यूज़िक ही तुम्हें आगे ले जाएंगे।" },
-  { keys: ["जुकाम", "सर्दी", "खांसी", "cold", "cough"], ans: "अदरक-तुलसी-गुड़ काढ़ा, हल्दी दूध और भाप लें। आराम न मिले तो डॉक्टर को दिखाएँ।" },
-  { keys: ["सिरदर्द", "सर दर्द", "headache"], ans: "पानी पिएँ, स्क्रीन से दूर रहें और शांत जगह आराम करें।" },
-  { keys: ["पेट दर्द", "गैस", "stomach"], ans: "अजवाइन + काला नमक गुनगुने पानी से लें या सौंफ का पानी पिएँ।" },
-  { keys: ["फिटनेस", "वज़न", "डाइट", "diet"], ans: "भुने चने, गुड़, केले, सत्तू, घर का खाना, पुश-अप्स, साइकिलिंग और 7–8 घंटे नींद।" }
+  { keys: ["जुकाम", "सर्दी", "खांसी"], ans: "अदरक-तुलसी-गुड़ काढ़ा, हल्दी दूध और भाप लें।" },
+  { keys: ["सिरदर्द", "headache"], ans: "पानी पिएँ, स्क्रीन से दूर रहें और शांत जगह आराम करें।" },
+  { keys: ["पेट दर्द", "गैस"], ans: "अजवाइन + काला नमक गुनगुने पानी से लें।" },
+  { keys: ["फिटनेस", "डाइट"], ans: "भुने चने, गुड़, केले, सत्तू, घर का खाना और 7–8 घंटे नींद।" }
 ];
 
 function showError(msg) {
   const box = document.getElementById("errorBox");
-  if (!msg) {
-    box.style.display = "none";
-    box.innerText = "";
-    return;
-  }
+  if (!msg) { box.style.display = "none"; box.innerText = ""; return; }
   box.style.display = "block";
   box.innerText = "त्रुटि: " + msg;
 }
+function setStatus(msg) { document.getElementById("status").innerText = msg; }
 
-function setStatus(msg) {
-  document.getElementById("status").innerText = msg;
+function toggleMenuDrawer() {
+  document.getElementById("menuDrawer").classList.toggle("open");
 }
 
 function openSection(secName) {
@@ -514,8 +526,8 @@ function openSection(secName) {
   const target = valid.includes(secName) ? secName : "home";
   document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === target));
-  const sec = document.getElementById("sec-" + target);
-  if (sec) sec.classList.add("active");
+  document.getElementById("sec-" + target).classList.add("active");
+  document.getElementById("menuDrawer").classList.remove("open");
   if (target === "data") updateDataSection();
 }
 
@@ -540,9 +552,7 @@ function saveSettings() {
   settings.voiceURI = document.getElementById("voiceSelect").value || "";
   settings.rate = parseFloat(document.getElementById("rateRange").value) || 1.0;
   settings.customVoiceUrl = (document.getElementById("customVoiceUrl").value || "").trim();
-  try {
-    localStorage.setItem("radha_ai_settings_v1", JSON.stringify(settings));
-  } catch (_) {}
+  try { localStorage.setItem("radha_ai_settings_v1", JSON.stringify(settings)); } catch (_) {}
 }
 
 function populateVoices() {
@@ -550,12 +560,9 @@ function populateVoices() {
   voicesCache = window.speechSynthesis.getVoices() || [];
   const sel = document.getElementById("voiceSelect");
   sel.innerHTML = "";
-  const hindiVoices = voicesCache.filter(v => (v.lang || "").toLowerCase().includes("hi"));
-  const list = hindiVoices.length ? hindiVoices : voicesCache;
-  if (!list.length) {
-    sel.innerHTML = '<option value="">डिफ़ॉल्ट आवाज़</option>';
-    return;
-  }
+  const hi = voicesCache.filter(v => (v.lang || "").toLowerCase().includes("hi"));
+  const list = hi.length ? hi : voicesCache;
+  if (!list.length) { sel.innerHTML = '<option value="">डिफ़ॉल्ट आवाज़</option>'; return; }
   list.forEach(v => {
     const opt = document.createElement("option");
     opt.value = v.voiceURI;
@@ -583,45 +590,29 @@ function speakTTS(text) {
     u.rate = settings.rate || 1.0;
     const chosen = voicesCache.find(v => v.voiceURI === settings.voiceURI);
     if (chosen) u.voice = chosen;
-    u.onend = () => {
-      if (isAutoListen) startListening(true);
-    };
+    u.onend = () => { if (isAutoListen) startListening(true); };
     window.speechSynthesis.speak(u);
   } catch (_) {}
 }
 
-function testVoice() {
-  speak("नमस्ते, मैं राधा हूँ। आपकी आवाज सेटिंग तैयार है।");
-}
+function testVoice() { speak("नमस्ते, मैं राधा हूँ।"); }
 
 function checkMicPermissionHint() {
-  const isSecure = location.protocol === "https:" || location.hostname === "localhost";
-  if (!isSecure) {
-    showError("माइक के लिए HTTPS (GitHub Pages) जरूरी है। लोकल content:// फ़ाइल पर माइक ब्लॉक हो सकता है।");
-  } else {
-    showError("");
-    setStatus("HTTPS ठीक है। बोलो RADHA दबाकर Chrome में Microphone Allow करें।");
-  }
+  const ok = location.protocol === "https:" || location.hostname === "localhost";
+  if (!ok) showError("माइक के लिए HTTPS (GitHub Pages) जरूरी है।");
+  else { showError(""); setStatus("HTTPS ठीक है। Chrome में Microphone Allow करें।"); }
 }
 
 function handleVoiceCommand(command) {
   const q = command.toLowerCase().trim();
   if (q.includes("होम") || q.includes("home")) { openSection("home"); return "होम खोल दिया गया है।"; }
-  if (q.includes("स्टडी") || q.includes("पढ़ाई") || q.includes("study")) { openSection("study"); return "स्टडी सेक्शन खोल दिया गया है।"; }
-  if (q.includes("म्यूजिक") || q.includes("रैप") || q.includes("music")) {
-    openSection("music");
-    if (q.includes("चला") || q.includes("play")) playNextMedia("audio");
-    return "म्यूजिक और रैप सेक्शन खोल दिया गया है।";
-  }
-  if (q.includes("हेल्थ") || q.includes("सेहत") || q.includes("health")) { openSection("health"); return "हेल्थ सेक्शन खोल दिया गया है।"; }
-  if (q.includes("डेटा") || q.includes("इंटरनेट") || q.includes("data")) { openSection("data"); return "डेटा सेक्शन खोल दिया गया है।"; }
-  if (q.includes("सेटिंग") || q.includes("settings")) { openSection("settings"); return "सेटिंग्स खोल दी गई हैं।"; }
+  if (q.includes("स्टडी") || q.includes("study")) { openSection("study"); return "स्टडी खोल दिया गया है।"; }
+  if (q.includes("म्यूजिक") || q.includes("रैप") || q.includes("music")) { openSection("music"); return "म्यूजिक और रैप खोल दिया गया है।"; }
+  if (q.includes("हेल्थ") || q.includes("health")) { openSection("health"); return "हेल्थ खोल दिया गया है।"; }
   if (q.includes("ऑफलाइन") || q.includes("offline")) { openSection("offline"); return "ऑफलाइन वर्ल्ड खोल दिया गया है।"; }
-  if (q.includes("गाना चला") || q.includes("play song")) {
-    openSection("offline");
-    playNextMedia("audio");
-    return "ऑफलाइन गाना चलाया जा रहा है।";
-  }
+  if (q.includes("डेटा") || q.includes("data")) { openSection("data"); return "डेटा सेक्शन खोल दिया गया है।"; }
+  if (q.includes("सेटिंग") || q.includes("settings")) { openSection("settings"); return "सेटिंग्स खोल दी गई हैं।"; }
+  if (q.includes("गाना चला") || q.includes("play")) { playNextMedia("audio"); return "गाना चलाया जा रहा है।"; }
   return null;
 }
 
@@ -630,11 +621,9 @@ function getReply(command) {
   if (navMsg) return navMsg;
   const q = command.toLowerCase().trim();
   for (const item of qaBank) {
-    if (item.keys.some(k => q.includes(k))) {
-      return typeof item.ans === "function" ? item.ans() : item.ans;
-    }
+    if (item.keys.some(k => q.includes(k))) return typeof item.ans === "function" ? item.ans() : item.ans;
   }
-  return "यह सवाल लोकल बैंक में नहीं है। पढ़ाई, रैप, हेल्थ या 'स्टडी खोलो / ऑफलाइन वर्ल्ड खोलो' बोलें। (ऑनलाइन AI के लिए सुरक्षित बैकएंड जरूरी है।)";
+  return "यह सवाल लोकल बैंक में नहीं है। (ऑनलाइन AI के लिए सुरक्षित बैकएंड जरूरी है।)";
 }
 
 function handleCommand(command) {
@@ -655,28 +644,21 @@ function handleText() {
 
 function toggleAutoListenBtn() {
   isAutoListen = !isAutoListen;
-  document.getElementById("autoListenBtn").innerText = "ऑटो माइक: " + (isAutoListen ? "चालू" : "बंद");
+  document.getElementById("autoListenBtn").innerText = "ऑटो: " + (isAutoListen ? "चालू" : "बंद");
   if (isAutoListen) startListening(true);
 }
 
 function stopListening() {
   isAutoListen = false;
-  document.getElementById("autoListenBtn").innerText = "ऑटो माइक: बंद";
-  if (recognition) {
-    try { recognition.stop(); } catch (_) {}
-  }
-  if ("speechSynthesis" in window) {
-    try { window.speechSynthesis.cancel(); } catch (_) {}
-  }
+  document.getElementById("autoListenBtn").innerText = "ऑटो: बंद";
+  if (recognition) { try { recognition.stop(); } catch (_) {} }
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
   setStatus("रोक दिया गया।");
 }
 
 function startListening(fromAuto = false) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) {
-    showError("इस ब्राउज़र में SpeechRecognition उपलब्ध नहीं है।");
-    return;
-  }
+  if (!SR) { showError("इस ब्राउज़र में SpeechRecognition उपलब्ध नहीं है।"); return; }
   if (!fromAuto) isAutoListen = true;
   recognition = new SR();
   recognition.lang = "hi-IN";
@@ -685,80 +667,47 @@ function startListening(fromAuto = false) {
   recognition.onstart = () => { showError(""); setStatus("राधा सुन रही है... बोलिए!"); };
   recognition.onresult = (e) => handleCommand(e.results[0][0].transcript);
   recognition.onerror = (e) => {
-    if (e.error === "no-speech" && isAutoListen) {
-      startListening(true);
-      return;
-    }
+    if (e.error === "no-speech" && isAutoListen) { startListening(true); return; }
     isAutoListen = false;
-    document.getElementById("autoListenBtn").innerText = "ऑटो माइक: बंद";
+    document.getElementById("autoListenBtn").innerText = "ऑटो: बंद";
     showError("माइक की समस्या: " + e.error);
   };
-  try {
-    recognition.start();
-  } catch (err) {
-    showError(err.message);
-  }
+  try { recognition.start(); } catch (err) { showError(err.message); }
 }
 
 function improveRapDraft() {
   const draft = (document.getElementById("rapDraft").value || "").trim();
   const out = document.getElementById("rapFeedback");
-  if (!draft) {
-    out.innerText = "पहले कम से कम 2 लाइन लिखें।";
-    return;
-  }
-  const lines = draft.split(/\n+/).filter(Boolean);
-  out.innerText = `लाइनें: ${lines.length} | सुझाव: हर लाइन के अंत में समान तुक (rhyme) रखें, छोटे पंच जोड़ें और 90–110 BPM पर बोलकर रिकॉर्ड करें।`;
+  if (!draft) { out.innerText = "पहले कम से कम 2 लाइन लिखें।"; return; }
+  out.innerText = `लाइनें: ${draft.split(/\n+/).filter(Boolean).length} | सुझाव: अंत की तुक (rhyme) मिलाएँ और साफ़ फ्लो रखें।`;
 }
 
 function searchYouTube() {
   const q = (document.getElementById("ytQuery").value || "").trim();
-  if (!q) {
-    showError("YouTube पर खोजने के लिए कुछ लिखें।");
-    return;
-  }
-  showError("");
+  if (!q) { showError("YouTube सर्च के लिए कुछ लिखें।"); return; }
   window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(q), "_blank", "noopener");
 }
 
-function extractYouTubeId(urlOrId) {
-  const s = (urlOrId || "").trim();
-  if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
-  const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/);
-  return m ? m[1] : null;
-}
-
 function loadYouTubeEmbed() {
-  const raw = document.getElementById("ytUrlInput").value;
-  const vid = extractYouTubeId(raw);
-  if (!vid) {
-    showError("सही YouTube लिंक या 11-अक्षर की Video ID डालें।");
-    return;
-  }
+  const s = (document.getElementById("ytUrlInput").value || "").trim();
+  const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/) || s.match(/^([a-zA-Z0-9_-]{11})$/);
+  if (!m) { showError("सही YouTube लिंक या Video ID डालें।"); return; }
   showError("");
-  document.getElementById("ytEmbedWrap").innerHTML =
-    `<iframe height="220" src="https://www.youtube.com/embed/${vid}" title="YouTube player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  document.getElementById("ytEmbedWrap").innerHTML = `<iframe height="220" src="https://www.youtube.com/embed/${m[1]}" frameborder="0" allowfullscreen></iframe>`;
 }
 
 function openDB() {
   return new Promise((resolve, reject) => {
-    if (!("indexedDB" in window)) {
-      reject(new Error("इस ब्राउज़र में IndexedDB समर्थित नहीं है।"));
-      return;
-    }
+    if (!("indexedDB" in window)) { reject(new Error("IndexedDB उपलब्ध नहीं है।")); return; }
     const req = indexedDB.open(DB_NAME, DB_VERSION);
     req.onupgradeneeded = (e) => {
-      const database = e.target.result;
-      if (!database.objectStoreNames.contains(STORE_MEDIA)) {
-        database.createObjectStore(STORE_MEDIA, { keyPath: "id" });
-      }
-      if (!database.objectStoreNames.contains(STORE_META)) {
-        database.createObjectStore(STORE_META, { keyPath: "key" });
-      }
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains(STORE_MEDIA)) d.createObjectStore(STORE_MEDIA, { keyPath: "id" });
+      if (!d.objectStoreNames.contains(STORE_META)) d.createObjectStore(STORE_META, { keyPath: "key" });
     };
     req.onsuccess = () => { db = req.result; resolve(db); };
     req.onerror = () => reject(req.error || new Error("IndexedDB नहीं खुल सका।"));
-    req.onblocked = () => reject(new Error("IndexedDB ब्लॉक है, दूसरे टैब बंद करें।"));
+    req.onblocked = () => reject(new Error("IndexedDB ब्लॉक है।"));
   });
 }
 
@@ -774,42 +723,33 @@ async function handleMediaPick(event, expectedKind) {
   const files = Array.from((event.target && event.target.files) || []);
   event.target.value = "";
   if (!files.length) return;
-
   showError("");
   setStatus("फ़ाइलें सेव हो रही हैं...");
-
   try {
     await openDB();
-    let savedCount = 0;
-
+    let saved = 0;
     for (const file of files) {
       const kind = detectMediaKind(file) || expectedKind;
       if (!kind) continue;
-
       const record = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
         name: file.name || "untitled",
         kind,
-        category: document.getElementById("categoryFilter").value === "ALL"
-          ? (categories[0] || "सामान्य")
-          : document.getElementById("categoryFilter").value,
-        mime: file.type || (kind === "audio" ? "audio/mpeg" : "video/mp4"),
+        category: document.getElementById("categoryFilter").value === "ALL" ? (categories[0] || "सामान्य") : document.getElementById("categoryFilter").value,
         size: file.size || 0,
         blob: file,
         createdAt: Date.now()
       };
-
       await new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_MEDIA, "readwrite");
         tx.objectStore(STORE_MEDIA).put(record);
         tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error || new Error("फ़ाइल सेव नहीं हो सकी।"));
+        tx.onerror = () => reject(tx.error || new Error("सेव नहीं हो सका।"));
       });
-      savedCount++;
+      saved++;
     }
-
     await loadMediaFromDB();
-    setStatus(`${savedCount} ऑफ़लाइन फ़ाइल सेव हो गई।`);
+    setStatus(`${saved} ऑफ़लाइन फ़ाइल सेव हो गई।`);
   } catch (err) {
     showError("मीडिया सेव करने में समस्या: " + (err && err.message ? err.message : err));
   }
@@ -831,7 +771,6 @@ async function loadMediaFromDB() {
       req.onerror = () => resolve(null);
     })
   ]);
-
   if (Array.isArray(catMeta) && catMeta.length) categories = catMeta;
   mediaCache = items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   renderCategoryFilter();
@@ -858,11 +797,9 @@ async function addCategory() {
   if (!name) return;
   if (!categories.includes(name)) categories.push(name);
   inp.value = "";
-  try {
-    await openDB();
-    const tx = db.transaction(STORE_META, "readwrite");
-    tx.objectStore(STORE_META).put({ key: "categories", value: categories });
-  } catch (_) {}
+  await openDB();
+  const tx = db.transaction(STORE_META, "readwrite");
+  tx.objectStore(STORE_META).put({ key: "categories", value: categories });
   renderCategoryFilter();
   renderMedia();
 }
@@ -876,12 +813,7 @@ async function renameMedia(id) {
   await openDB();
   const tx = db.transaction(STORE_MEDIA, "readwrite");
   tx.objectStore(STORE_MEDIA).put(item);
-  tx.oncomplete = () => {
-    if (currentMedia && currentMedia.id === id) {
-      document.getElementById("nowPlayingText").innerText = "चल रहा है: " + item.name;
-    }
-    renderMedia();
-  };
+  tx.oncomplete = () => renderMedia();
 }
 
 async function changeMediaCategory(id, cat) {
@@ -899,24 +831,15 @@ async function deleteMedia(id) {
   const tx = db.transaction(STORE_MEDIA, "readwrite");
   tx.objectStore(STORE_MEDIA).delete(id);
   tx.oncomplete = () => {
-    if (currentMedia && currentMedia.id === id) {
-      stopMediaPlayers();
-      currentMedia = null;
-      document.getElementById("nowPlayingText").innerText = "कोई मीडिया नहीं चल रहा।";
-    }
+    if (currentMedia && currentMedia.id === id) { stopMediaPlayers(); currentMedia = null; }
     loadMediaFromDB();
   };
 }
 
 function stopMediaPlayers() {
-  const aud = document.getElementById("offlineAudio");
-  const vid = document.getElementById("offlineVideo");
-  aud.pause();
-  vid.pause();
-  if (activeObjectUrl) {
-    URL.revokeObjectURL(activeObjectUrl);
-    activeObjectUrl = null;
-  }
+  document.getElementById("offlineAudio").pause();
+  document.getElementById("offlineVideo").pause();
+  if (activeObjectUrl) { URL.revokeObjectURL(activeObjectUrl); activeObjectUrl = null; }
 }
 
 function playMediaById(id) {
@@ -925,54 +848,38 @@ function playMediaById(id) {
   stopMediaPlayers();
   activeObjectUrl = URL.createObjectURL(item.blob);
   currentMedia = item;
-
   const aud = document.getElementById("offlineAudio");
   const vid = document.getElementById("offlineVideo");
-  document.getElementById("nowPlayingText").innerText = `चल रहा है (${item.kind === "audio" ? "MP3" : "MP4"}): ${item.name}`;
-
+  document.getElementById("nowPlayingText").innerText = `चल रहा है: ${item.name}`;
   if (item.kind === "audio") {
-    vid.style.display = "none";
-    aud.style.display = "block";
-    aud.src = activeObjectUrl;
-    aud.loop = isLoopEnabled;
+    vid.style.display = "none"; aud.style.display = "block"; aud.src = activeObjectUrl; aud.loop = isLoopEnabled;
     aud.onended = () => { if (!isLoopEnabled) playNextMedia("audio"); };
-    aud.play().catch(err => showError("गाना चलाने में समस्या: " + err.message));
+    aud.play().catch(err => showError(err.message));
   } else {
-    aud.style.display = "none";
-    vid.style.display = "block";
-    vid.src = activeObjectUrl;
-    vid.loop = isLoopEnabled;
+    aud.style.display = "none"; vid.style.display = "block"; vid.src = activeObjectUrl; vid.loop = isLoopEnabled;
     vid.onended = () => { if (!isLoopEnabled) playNextMedia("video"); };
-    vid.play().catch(err => showError("वीडियो चलाने में समस्या: " + err.message));
+    vid.play().catch(err => showError(err.message));
   }
 }
 
 function togglePlayPause() {
-  if (!currentMedia && mediaCache.length) {
-    playMediaById(mediaCache[0].id);
-    return;
-  }
-  const activeEl = currentMedia && currentMedia.kind === "video"
-    ? document.getElementById("offlineVideo")
-    : document.getElementById("offlineAudio");
-  if (!activeEl || !activeEl.src) return;
-  if (activeEl.paused) activeEl.play().catch(() => {});
-  else activeEl.pause();
+  if (!currentMedia && mediaCache.length) { playMediaById(mediaCache[0].id); return; }
+  const el = (currentMedia && currentMedia.kind === "video") ? document.getElementById("offlineVideo") : document.getElementById("offlineAudio");
+  if (!el.src) return;
+  if (el.paused) el.play().catch(() => {}); else el.pause();
 }
 
 function playNextMedia(forceKind = null) {
   const list = forceKind ? mediaCache.filter(m => m.kind === forceKind) : mediaCache;
   if (!list.length) return;
   const idx = currentMedia ? list.findIndex(m => m.id === currentMedia.id) : -1;
-  const next = list[(idx + 1) % list.length];
-  playMediaById(next.id);
+  playMediaById(list[(idx + 1) % list.length].id);
 }
 
 function playPrevMedia() {
   if (!mediaCache.length) return;
   const idx = currentMedia ? mediaCache.findIndex(m => m.id === currentMedia.id) : 0;
-  const prev = mediaCache[(idx - 1 + mediaCache.length) % mediaCache.length];
-  playMediaById(prev.id);
+  playMediaById(mediaCache[(idx - 1 + mediaCache.length) % mediaCache.length].id);
 }
 
 function toggleLoop() {
@@ -982,46 +889,31 @@ function toggleLoop() {
   document.getElementById("offlineVideo").loop = isLoopEnabled;
 }
 
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+}
+
 function renderMedia() {
   const q = (document.getElementById("mediaSearch").value || "").toLowerCase().trim();
   const cat = document.getElementById("categoryFilter").value;
   const filtered = mediaCache.filter(item => {
-    const matchQ = !q || (item.name || "").toLowerCase().includes(q) || (item.category || "").toLowerCase().includes(q);
-    const matchC = cat === "ALL" || item.category === cat;
-    return matchQ && matchC;
+    const okQ = !q || (item.name || "").toLowerCase().includes(q) || (item.category || "").toLowerCase().includes(q);
+    const okC = cat === "ALL" || item.category === cat;
+    return okQ && okC;
   });
 
   const buildList = (kind, targetId) => {
     const wrap = document.getElementById(targetId);
     const rows = filtered.filter(i => i.kind === kind);
-    if (!rows.length) {
-      wrap.innerHTML = `<p class="media-meta">कोई ${kind === "audio" ? "गाना" : "वीडियो"} नहीं मिला।</p>`;
-      return;
-    }
+    if (!rows.length) { wrap.innerHTML = `<p class="media-meta">कोई ${kind === "audio" ? "गाना" : "वीडियो"} नहीं मिला।</p>`; return; }
     wrap.innerHTML = rows.map(item => {
       const mb = ((item.size || 0) / (1024 * 1024)).toFixed(1);
       const opts = categories.map(c => `<option value="${c}" ${c === item.category ? "selected" : ""}>${c}</option>`).join("");
-      return `
-        <div class="media-item">
-          <div class="media-title">${escapeHtml(item.name)}</div>
-          <div class="media-meta">${mb} MB • कैटेगरी: ${escapeHtml(item.category || "सामान्य")}</div>
-          <div class="media-actions">
-            <button type="button" onclick="playMediaById('${item.id}')">▶ चलाओ</button>
-            <button type="button" class="secondary" onclick="renameMedia('${item.id}')">नाम बदलो</button>
-            <select onchange="changeMediaCategory('${item.id}', this.value)">${opts}</select>
-            <button type="button" class="danger" onclick="deleteMedia('${item.id}')">हटाओ</button>
-          </div>
-        </div>
-      `;
+      return `<div class="media-item"><div class="media-title">${escapeHtml(item.name)}</div><div class="media-meta">${mb} MB • ${escapeHtml(item.category || "सामान्य")}</div><div class="media-actions"><button type="button" onclick="playMediaById('${item.id}')">▶ चलाओ</button><button type="button" class="secondary" onclick="renameMedia('${item.id}')">नाम बदलो</button><select onchange="changeMediaCategory('${item.id}', this.value)">${opts}</select><button type="button" class="danger" onclick="deleteMedia('${item.id}')">हटाओ</button></div></div>`;
     }).join("");
   };
-
   buildList("audio", "audioList");
   buildList("video", "videoList");
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
 }
 
 function updateCounts() {
@@ -1031,23 +923,15 @@ function updateCounts() {
 }
 
 async function updateDataSection() {
-  const online = navigator.onLine;
-  const text = online ? "ऑनलाइन (इंटरनेट चालू)" : "ऑफलाइन (इंटरनेट बंद)";
+  const text = navigator.onLine ? "ऑनलाइन (इंटरनेट चालू)" : "ऑफलाइन (इंटरनेट बंद)";
   document.getElementById("netBadge").innerText = text;
   document.getElementById("homeNetStatus").innerText = text;
-
   const estEl = document.getElementById("storageEstimate");
   if (navigator.storage && navigator.storage.estimate) {
     try {
       const est = await navigator.storage.estimate();
-      const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
-      const quotaMB = ((est.quota || 0) / (1024 * 1024)).toFixed(0);
-      estEl.innerText = `ब्राउज़र स्टोरेज उपयोग: लगभग ${usedMB} MB / ${quotaMB} MB`;
-    } catch (_) {
-      estEl.innerText = "स्टोरेज अनुमान उपलब्ध नहीं है।";
-    }
-  } else {
-    estEl.innerText = "इस ब्राउज़र में स्टोरेज अनुमान API उपलब्ध नहीं है।";
+      estEl.innerText = `ब्राउज़र स्टोरेज: लगभग ${((est.usage || 0) / (1024 * 1024)).toFixed(1)} MB / ${((est.quota || 0) / (1024 * 1024)).toFixed(0)} MB`;
+    } catch (_) { estEl.innerText = "स्टोरेज अनुमान उपलब्ध नहीं है।"; }
   }
 }
 
@@ -1057,15 +941,9 @@ window.addEventListener("offline", updateDataSection);
 window.addEventListener("DOMContentLoaded", async () => {
   loadSettings();
   populateVoices();
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.onvoiceschanged = populateVoices;
-  }
+  if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = populateVoices;
   updateDataSection();
-  try {
-    await loadMediaFromDB();
-  } catch (err) {
-    showError("ऑफ़लाइन DB लोड नहीं हो सका: " + (err && err.message ? err.message : err));
-  }
+  try { await loadMediaFromDB(); } catch (err) { showError("ऑफ़लाइन DB लोड नहीं हो सका: " + (err && err.message ? err.message : err)); }
 });
 </script>
 </body>
