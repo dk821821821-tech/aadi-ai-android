@@ -2,316 +2,713 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RADHA AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RADHA AI MASTER</title>
 
 <style>
-body {
-  margin: 0;
-  background: #080d1c;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 0 16px 40px;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:15px;
+ background:#080d1c;color:white;
+ font-family:Arial,sans-serif;text-align:center
 }
-h1 {
-  color: #00eaff;
-  margin-top: 24px;
-  margin-bottom: 4px;
+h1{color:#00eaff}
+button{
+ background:#00d5ff;color:#00101c;
+ border:0;border-radius:22px;
+ padding:11px 16px;margin:5px;
+ font-weight:bold;cursor:pointer
 }
-.sub {
-  color: #9beeff;
-  font-size: 13px;
-  margin-top: 0;
+input,select{
+ background:#101933;color:white;
+ border:1px solid #00eaff;
+ border-radius:20px;padding:11px;
+ max-width:100%
 }
-.circle {
-  width: 130px;
-  height: 130px;
-  border: 4px solid #00eaff;
-  border-radius: 50%;
-  margin: 18px auto 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  font-weight: bold;
-  box-shadow: 0 0 25px #00eaff;
+.box{
+ max-width:700px;margin:15px auto;
+ background:#101933;border:1px solid #00eaff55;
+ border-radius:15px;padding:15px
 }
-button {
-  background: #00cfff;
-  color: #00101c;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: bold;
-  margin: 4px;
-  cursor: pointer;
+.panel{display:none}
+.panel.active{display:block}
+.logo{
+ width:125px;height:125px;
+ border:4px solid #00eaff;border-radius:50%;
+ margin:15px auto;display:flex;
+ align-items:center;justify-content:center;
+ font-size:24px;font-weight:bold;
+ box-shadow:0 0 25px #00eaff
 }
-.row {
-  margin-top: 10px;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
+.menu{
+ position:relative;max-width:700px;margin:auto
 }
-input {
-  width: 240px;
-  max-width: 100%;
-  padding: 11px 16px;
-  border-radius: 24px;
-  border: 1px solid #00eaff;
-  background: #101933;
-  color: white;
-  font-size: 15px;
-  outline: none;
+.menuContent{
+ display:none;position:absolute;right:0;top:42px;
+ background:#101933;padding:10px;
+ border:1px solid #00eaff;border-radius:12px;
+ z-index:5;width:230px
 }
-.chips {
-  margin-top: 12px;
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
+.menuContent.show{display:block}
+.menuContent button{width:100%}
+.reply{
+ background:#172441;padding:15px;
+ border-radius:12px;text-align:left;
+ white-space:pre-wrap;line-height:1.6
 }
-.chip {
-  background: #132244;
-  color: #9beeff;
-  border: 1px solid #00eaff;
-  padding: 7px 11px;
-  border-radius: 18px;
-  font-size: 12px;
+.item{
+ background:#19294a;padding:12px;
+ border-radius:12px;margin:8px 0;text-align:left
 }
-#status {
-  color: #00eaff;
-  margin-top: 14px;
-  font-size: 14px;
-}
-#reply {
-  color: #e8fbff;
-  margin: 10px auto 0;
-  max-width: 680px;
-  font-size: 14.5px;
-  line-height: 1.65;
-  background: #101933;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 234, 255, 0.28);
-  white-space: pre-line;
-  text-align: left;
-}
+.item button{font-size:12px;padding:8px}
+.small{font-size:12px;color:#a9c6e9}
+audio,video{width:100%;margin-top:12px}
 </style>
 </head>
 
 <body>
 
-<h1>RADHA AI</h1>
-<p class="sub">पढ़ाई • रैप & म्यूज़िक • मोटिवेशन • घरेलू उपाय</p>
-
-<div class="circle">RADHA</div>
-
-<div>
-  <button onclick="startListening()">🎤 बोलो RADHA</button>
-  <button onclick="stopListening()">⏹ रोको</button>
+<div class="menu">
+<button onclick="toggleMenu()">☰ MENU</button>
+<div class="menuContent" id="menu">
+<button onclick="showPanel('home')">🏠 RADHA HOME</button>
+<button onclick="showPanel('study')">📚 पढ़ाई</button>
+<button onclick="showPanel('music')">🎤 रैप और म्यूज़िक</button>
+<button onclick="showPanel('health')">🩺 स्वास्थ्य जानकारी</button>
+<button onclick="showPanel('data')">📶 मोबाइल डेटा</button>
+<button onclick="showPanel('world')">🎬 OFFLINE WORLD</button>
+<button onclick="showPanel('settings')">⚙️ सेटिंग</button>
+</div>
 </div>
 
-<div class="row">
-  <input id="msgInput" type="text" placeholder="पढ़ाई, रैप, मोटिवेशन या सेहत पूछें...">
-  <button onclick="handleText()">भेजो</button>
+<h1>❤️ RADHA AI ❤️</h1>
+<p class="small">Your Personal Voice Assistant</p>
+
+<div class="logo">RADHA</div>
+
+<section id="home" class="panel active">
+<button onclick="startListening()">🎤 बोलो RADHA</button>
+<button onclick="stopListening()">⏹ बंद करो</button>
+
+<div style="margin-top:12px">
+<input id="question" placeholder="अपना सवाल लिखो">
+<button onclick="askRadha()">भेजो</button>
 </div>
 
-<div class="chips">
-  <button class="chip" onclick="handleCommand('पर्यायवाची')">पर्यायवाची</button>
-  <button class="chip" onclick="handleCommand('विलोम')">विलोम</button>
-  <button class="chip" onclick="handleCommand('संधि और समास')">संधि/समास</button>
-  <button class="chip" onclick="handleCommand('टेंस')">टेंस</button>
-  <button class="chip" onclick="handleCommand('verb forms')">वर्ब्स</button>
-  <button class="chip" onclick="handleCommand('मैथ सूत्र')">मैथ सूत्र</button>
-  <button class="chip" onclick="handleCommand('विज्ञान सूत्र')">विज्ञान</button>
-  <button class="chip" onclick="handleCommand('जीके')">जीके</button>
-  <button class="chip" onclick="handleCommand('रैप टिप्स')">रैप/म्यूज़िक</button>
-  <button class="chip" onclick="handleCommand('हरियाणवी शब्द')">हरियाणवी</button>
-  <button class="chip" onclick="handleCommand('मोटिवेशन')">मोटिवेशन</button>
-  <button class="chip" onclick="handleCommand('जुकाम इलाज')">जुकाम</button>
-  <button class="chip" onclick="handleCommand('सिरदर्द इलाज')">सिरदर्द</button>
-  <button class="chip" onclick="handleCommand('पेट दर्द')">पेट दर्द</button>
-  <button class="chip" onclick="handleCommand('फिटनेस डाइट')">फिटनेस</button>
+<p id="status">RADHA तैयार है!</p>
+<div class="reply" id="reply">
+नमस्ते! मैं राधा हूँ। मुझसे कुछ भी पूछो।
 </div>
+</section>
 
-<p id="status">मैं तैयार हूँ!</p>
-<p id="reply">यहाँ पूरी पढ़ाई, रैप/बीट्स के नोट्स, मोटिवेशन और घरेलू उपाय दिखेंगे। कोई भी बटन दबाएँ या बोलकर पूछें।</p>
+<section id="study" class="panel box">
+<h2>📚 पढ़ाई का विभाग</h2>
+<button onclick="ask('पर्यायवाची')">पर्यायवाची</button>
+<button onclick="ask('विलोम')">विलोम</button>
+<button onclick="ask('संधि और समास')">संधि-समास</button>
+<button onclick="ask('Tense')">Tense</button>
+<button onclick="ask('Verb Forms')">Verb Forms</button>
+<button onclick="ask('गणित के सूत्र')">गणित</button>
+<button onclick="ask('विज्ञान के सूत्र')">विज्ञान</button>
+<button onclick="ask('सामान्य ज्ञान')">GK</button>
+</section>
+
+<section id="music" class="panel box">
+<h2>🎤 रैप और म्यूज़िक</h2>
+<button onclick="ask('रैप लिखना सिखाओ')">रैप लिखना</button>
+<button onclick="ask('बीट कैसे बनाते हैं')">बीट बनाना</button>
+<button onclick="ask('हरियाणवी शब्द बताओ')">हरियाणवी</button>
+<button onclick="ask('मोटिवेशन दो')">मोटिवेशन</button>
+</section>
+
+<section id="health" class="panel box">
+<h2>🩺 स्वास्थ्य जानकारी</h2>
+<button onclick="ask('जुकाम में क्या करें')">जुकाम</button>
+<button onclick="ask('सिरदर्द में क्या करें')">सिरदर्द</button>
+<button onclick="ask('पेट दर्द में क्या करें')">पेट दर्द</button>
+<button onclick="ask('स्वस्थ रहने के तरीके')">सेहत</button>
+<p class="small">स्वास्थ्य संबंधी परेशानी में किसी अभिभावक और डॉक्टर से सलाह लें।</p>
+</section>
+
+<section id="data" class="panel box">
+<h2>📶 MOBILE DATA MANAGER</h2>
+<p>यह पैनल मोबाइल डेटा की जानकारी के लिए है।</p>
+<p class="small">
+RADHA SIM का बचा हुआ इंटरनेट जमा नहीं कर सकती।
+बिना नेटवर्क के लाइव इंटरनेट नहीं चल सकता।
+</p>
+<button onclick="showPanel('world')">OFFLINE WORLD खोलो</button>
+</section>
+
+<section id="world" class="panel box">
+<h2>🎬 RADHA OFFLINE WORLD</h2>
+
+<p class="small">
+फोन में मौजूद कानूनी रूप से प्राप्त MP3 और MP4 फाइलें जोड़ें।
+</p>
+
+<button onclick="document.getElementById('files').click()">
+📥 मूवी और गाने जोड़ें
+</button>
+
+<input type="file" id="files"
+accept="audio/*,video/*" multiple hidden
+onchange="addFiles(this.files);this.value=''">
+
+<br><br>
+
+<select id="type" onchange="renderMedia()">
+<option value="all">सभी फाइलें</option>
+<option value="audio">गाने</option>
+<option value="video">मूवी और वीडियो</option>
+</select>
+
+<select id="category" onchange="renderMedia()">
+<option value="all">सभी कैटेगरी</option>
+<option>लव स्टोरी</option>
+<option>कॉमेडी</option>
+<option>एक्शन</option>
+<option>सक्सेस/मोटिवेशन</option>
+<option>इमोशनल</option>
+<option>हॉरर</option>
+<option>सस्पेंस</option>
+<option>पंजाबी/रैप</option>
+<option>बेवफा/दर्द</option>
+<option>अन्य</option>
+</select>
+
+<br><br>
+<input id="search" placeholder="मूवी या गाना खोजें"
+oninput="renderMedia()">
+
+<p id="count" class="small"></p>
+<div id="mediaList"></div>
+
+<audio id="audioPlayer" controls style="display:none"></audio>
+<video id="videoPlayer" controls playsinline
+style="display:none"></video>
+
+<button onclick="playPrevious()">🔁 पिछला मीडिया चलाओ</button>
+
+</section>
+
+<section id="settings" class="panel box">
+<h2>⚙️ RADHA SETTINGS</h2>
+<p>आवाज़ की भाषा</p>
+<select id="voiceLanguage">
+<option value="hi-IN">हिंदी</option>
+<option value="en-IN">English</option>
+</select>
+<button onclick="testVoice()">आवाज़ टेस्ट करो</button>
+
+<p class="small">
+ऑनलाइन AI के लिए सुरक्षित AI सर्वर जोड़ना जरूरी है।
+API Key इस HTML फाइल में नहीं डालनी चाहिए।
+</p>
+</section>
 
 <script>
-let recognition = null;
-let isAutoListen = false;
-let currentAudio = null;
 
-const qaBank = [
-  // --- बेसिक ---
-  { keys: ["नमस्ते", "hello", "hi", "हेल्लो", "हलो"], ans: "नमस्ते! मैं राधा हूँ। पढ़ाई, रैप, मोटिवेशन या देसी घरेलू उपाय के बारे में पूछो।" },
-  { keys: ["नाम"], ans: "मेरा नाम राधा एआई है।" },
-  { keys: ["ठीक", "हाल", "कैसे"], ans: "मैं बिल्कुल ठीक हूँ! आज पढ़ाई, म्यूज़िक या सेहत में से क्या करना है?" },
-  { keys: ["टाइम", "समय"], ans: () => "अभी " + new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" }) + " हुआ है।" },
+// =================================
+// RADHA AI MASTER BRAIN
+// =================================
 
-  // --- हिंदी व्याकरण (Complete Class 10 Pack) ---
-  { keys: ["पर्यायवाची"], ans: "प्रमुख पर्यायवाची शब्द:\n• जल: पानी, नीर, सलिल, तोय, वारि\n• सूर्य: सूरज, रवि, भानु, दिनकर, दिवाकर\n• हवा: पवन, वायु, समीर, अनिल\n• अग्नि: आग, अनल, पावक, दहन\n• आकाश: गगन, नभ, अम्बर, व्योम\n• पृथ्वी: धरती, भू, भूमि, वसुधा, धरा\n• रात: रात्रि, निशा, रजनी, यामिनी\n• फूल: पुष्प, सुमन, कुसुम, प्रसून\n• चाँद: चंद्र, शशि, राकेश, मयंक\n• नदी: सरिता, तटिनी, तरंगिणी" },
-  { keys: ["विलोम"], ans: "प्रमुख विलोम शब्द:\n• दिन - रात | सच - झूठ | प्रकाश - अंधेरा\n• कठिन - सरल | जीत - हार | सुख - दुख\n• जीवन - मृत्यु | नवीन - प्राचीन | अच्छा - बुरा\n• स्वतंत्र - परतंत्र | धर्म - अधर्म | न्याय - अन्याय\n• लाभ - हानि | मित्र - शत्रु | आदर - अनादर" },
-  { keys: ["मुहावरे", "मुहावरा"], ans: "महत्वपूर्ण मुहावरे:\n• अंधे की लाठी - एकमात्र सहारा\n• ईद का चाँद होना - बहुत दिनों बाद दिखना\n• आग बबूला होना - बहुत क्रोधित होना\n• नौ दो ग्यारह होना - भाग जाना\n• कमर कसना - पक्का इरादा कर लेना\n• नाकों चने चबाना - बहुत परेशान होना\n• चार चाँद लगाना - शोभा बढ़ाना" },
-  { keys: ["समास", "संधि"], ans: "संधि (3 प्रकार):\n1. स्वर संधि (दीर्घ, गुण, वृद्धि, यण, अयादि)\n2. व्यंजन संधि\n3. विसर्ग संधि\n\nसमास (6 प्रकार):\n1. अव्ययीभाव (पहला पद प्रधान)\n2. तत्पुरुष (कारक चिह्न लोप)\n3. कर्मधारय (विशेषण-विशेष्य)\n4. द्विगु (पहला पद संख्या)\n5. द्वंद्व (जैसे माता-पिता)\n6. बहुव्रीहि (तीसरा अर्थ निकले)" },
-  { keys: ["अलंकार", "रस", "छंद"], ans: "मुख्य अलंकार:\n• अनुप्रास: एक ही वर्ण बार-बार आए\n• यमक: एक शब्द दो बार, अर्थ अलग\n• उपमा: तुलना (सा, सी, से)\n• रूपक: सीधा आरोप (मुख चंद्र है)\n\nप्रमुख रस:\n• शृंगार (रति), वीर (उत्साह), करुण (शोक), हास्य (हास), रौद्र (क्रोध), शांत (निर्वेद)।" },
+const AI_SERVER_URL = "";
 
-  // --- English Grammar & Vocabulary ---
-  { keys: ["टेंस", "tense"], ans: "टेंस 3 मुख्य प्रकार:\n1. Present (वर्तमान काल): ता है, रहा है, चुका है\n2. Past (भूतकाल): था/गया, रहा था, चुका था\n3. Future (भविष्य काल): गा/गी/गे, रहा होगा\n\nFormula:\n• Present Indefinite: Sub + V1(s/es) + Obj\n• Present Continuous: Sub + is/am/are + V1+ing + Obj\n• Present Perfect: Sub + has/have + V3 + Obj\n• Past Indefinite: Sub + V2 + Obj" },
-  { keys: ["verb", "वर्ब", "क्रिया"], ans: "ज़रूरी Verb Forms (V1 - V2 - V3):\n• Go - Went - Gone (जाना)\n• Come - Came - Come (आना)\n• Do - Did - Done (करना)\n• Write - Wrote - Written (लिखना)\n• Speak - Spoke - Spoken (बोलना)\n• See - Saw - Seen (देखना)\n• Make - Made - Made (बनाना)\n• Give - Gave - Given (देना)\n• Take - Took - Taken (लेना)\n• Learn - Learnt - Learnt (सीखना)" },
-  { keys: ["english", "इंग्लिश", "vocabulary", "शब्द", "grammar"], ans: "English सुधारने का तरीका:\n• रोज़ 5 नए शब्द + 5 उनके वाक्य लिखकर बोलो।\n• One Word: One who knows everything = Omniscient।\n• Synonyms: Big = Large, Happy = Joyful, Fast = Quick।\n• Antonyms: Hot × Cold, Start × Finish, Strong × Weak।" },
-
-  // --- मैथ / गणित ---
-  { keys: ["मैथ", "math", "गणित", "सूत्र", "formula"], ans: "मैथ के सारे ज़रूरी सूत्र:\n• (a + b)² = a² + b² + 2ab\n• (a - b)² = a² + b² - 2ab\n• a² - b² = (a + b)(a - b)\n• (a + b)³ = a³ + b³ + 3ab(a + b)\n• द्विघात सूत्र: x = (-b ± √(b² - 4ac)) / 2a\n• पाइथागोरस: कर्ण² = लंब² + आधार²\n• वृत्त: क्षेत्रफल = πr², परिधि = 2πr\n• बेलन का आयतन = πr²h | गोले का आयतन = (4/3)πr³\n• साधारण ब्याज = (P × R × T) / 100" },
-  { keys: ["त्रिकोणमिति", "trigonometry", "sin", "cos", "tan"], ans: "त्रिकोणमिति (लाल / कका):\n• sin θ = लंब / कर्ण | cos θ = आधार / कर्ण | tan θ = लंब / आधार\n• sin²θ + cos²θ = 1\n• 1 + tan²θ = sec²θ\n• मान: sin 0°=0, sin 30°=1/2, sin 45°=1/√2, sin 60°=√3/2, sin 90°=1" },
-
-  // --- विज्ञान & सामान्य ज्ञान ---
-  { keys: ["विज्ञान", "science", "भौतिक", "रसायन", "जीव"], ans: "विज्ञान (Physics, Chemistry, Biology):\n• पानी: H₂O | CO₂ | नमक: NaCl | ग्लूकोज़: C₆H₁₂O₆\n• ओम का नियम: V = I × R | बल: F = m × a\n• वेग = दूरी / समय | कार्य = बल × दूरी\n• pH मान: 7 से कम अम्ल, 7 उदासीन, 7 से ज़्यादा क्षार\n• कोशिका जीवन की मूल इकाई है।\n• प्रकाश संश्लेषण में पौधे CO₂ लेकर O₂ छोड़ते हैं।" },
-  { keys: ["जीके", "gk", "सामान्य ज्ञान", "भारत", "धरती", "आसमान"], ans: "सामान्य ज्ञान:\n• भारत की राजधानी: नई दिल्ली | कुल राज्य: 28\n• सबसे बड़ा ग्रह: बृहस्पति | लाल ग्रह: मंगल\n• धरती सूर्य के चारों ओर 365 दिन में चक्कर लगाती है।\n• मानव शरीर में 206 हड्डियाँ होती हैं।\n• भारत का संविधान 26 जनवरी 1950 को लागू हुआ।" },
-  { keys: ["क्विज़", "quiz", "सवाल"], ans: "आज का क्विज़:\n1. भारत के संविधान निर्माता कौन हैं?\n2. जल का रासायनिक सूत्र क्या है?\n3. (a-b)² का सूत्र क्या होता है?\n4. 'पृथ्वी' के 2 पर्यायवाची बताओ।" },
-
-  // --- रैप, म्यूज़िक & हरियाणवी (Personal Creative Pack) ---
-  { keys: ["रैप", "rap", "बीट", "beat", "hip hop", "गाना", "म्यूज़िक"], ans: "रैप और म्यूज़िक नोट्स:\n• स्ट्रक्चर: Intro (4-8 bars) → Verse 1 (16 bars) → Hook/Chorus (8 bars) → Verse 2 (16 bars) → Outro।\n• BPM आइडिया: ओल्ड स्कूल / स्टोरीटेलिंग 85-95 BPM, मॉडर्न/ट्रैप 120-140 BPM।\n• Multi-syllabic rhyme प्रैक्टिस करो और हमेशा अपनी असली कहानी (मेहनत, गाँव, वफ़ादारी, 2030 विज़न) लिखो।\n• BandLab में वोकल रिकॉर्ड करते वक्त शांत कमरा और थोड़ा reverb रखो।" },
-  { keys: ["हरियाणवी", "haryanvi", "बोली", "शब्द"], ans: "हरियाणवी रैप के लिए कुछ दमदार शब्द:\n• देसी ठाठ / रुक्का (शोर/चर्चा) / धाक (दबदबा)\n• बाज़ (ताकत/हुनर) / खड़क (ज़ोरदार आवाज़)\n• भाईचारा / वफ़ा / मैदान / खौफ़\n• टिप: साफ़ उच्चारण और देसी फ्लो ही असली पंच देता है।" },
-
-  // --- मोटिवेशन (Self-Made & 2030 Vision) ---
-  { keys: ["मोटिवेशन", "motivation", "हौसला", "सपना", "2030", "फ्यूचर"], ans: "2030 विज़न याद रखो:\n\"जो लोग हालात का बहाना बनाते हैं, वे वहीं रह जाते हैं। तुम खुद अपने दम पर इतिहास लिखने वाले हो।\nआज की रोज़ की पढ़ाई, मेहनत, फिटनेस और म्यूज़िक ही तुम्हें भीड़ से अलग बनाएंगे। फ़ोन की फालतू स्क्रॉलिंग बंद करो, काम करो और खामोशी से अपनी ताक़त बढ़ाओ!\"" },
-  { keys: ["हार", "थक", "मन नहीं", "डिमोटिवेट"], ans: "हिम्मत मत हारो! एक खराब दिन या पुरानी असफलता तुम्हारा भविष्य तय नहीं करती। पानी पियो, गहरी साँस लो और फिर से एक छोटे टास्क से शुरू करो। जीतने वाले वही हैं जो रुकते नहीं।" },
-
-  // --- सेहत & देसी घरेलू उपाय ---
-  { keys: ["जुकाम", "सर्दी", "खांसी", "cold", "cough"], ans: "सर्दी-जुकाम और खांसी का उपाय:\n• अदरक, तुलसी, काली मिर्च और गुड़ का काढ़ा पिएँ।\n• रात को हल्दी वाला गुनगुना दूध लें।\n• गर्म पानी की भाप लें और ठंडे पानी से बचें।\n(अगर 3–4 दिन में आराम न मिले या तेज़ बुखार हो तो डॉक्टर को दिखाएँ।)" },
-  { keys: ["सिरदर्द", "सर दर्द", "headache"], ans: "सिरदर्द का उपाय:\n• 1–2 गिलास पानी पिएँ और कुछ देर स्क्रीन से दूर रहें।\n• शांत कमरे में आँखें बंद करके आराम करें।\n• माथे पर हल्के हाथ से बाम या तेल की मालिश करें।" },
-  { keys: ["बदन दर्द", "थकान", "body pain", "दर्द", "कमर"], ans: "बदन दर्द व थकान का उपाय:\n• गुनगुने पानी से नहाएँ या गर्म पानी से सिकाई करें।\n• रात को हल्दी वाला गुनगुना दूध पिएँ और हल्की स्ट्रेचिंग करें।\n• 7–8 घंटे पूरी नींद लें।" },
-  { keys: ["पेट दर्द", "गैस", "एसिडिटी", "stomach"], ans: "पेट दर्द / गैस का उपाय:\n• 1 चम्मच अजवाइन + चुटकी काला नमक गुनगुने पानी से लें।\n• सौंफ या जीरे का गुनगुना पानी पिएँ और हल्का खाना खाएँ।" },
-  { keys: ["गला", "बुखार", "fever", "throat"], ans: "गले की खराश / हल्के बुखार में:\n• गुनगुने पानी में थोड़ा नमक डालकर गरारे करें।\n• खूब पानी पिएँ और पूरा आराम करें।\n(तेज़ बुखार या साँस में दिक्कत हो तो तुरंत डॉक्टर को दिखाएँ।)" },
-  { keys: ["फिटनेस", "वज़न", "डाइट", "body", "diet"], ans: "देसी फिटनेस और ताकत के लिए डाइट:\n• सुबह: भुने चने, गुड़ और केले।\n• दिन में: भुना सत्तू, घर का खाना और पूरा पानी।\n• रात को: गुनगुना दूध या खजूर।\n• रोज़: पुश-अप्स, स्क्वाट्स, दौड़/साइकिलिंग और 7–8 घंटे नींद।" }
+const knowledge = [
+{
+keys:["नमस्ते","हेलो","hello","hi"],
+answer:"नमस्ते! मैं राधा हूँ। बताओ क्या मदद करूँ?"
+},
+{
+keys:["नाम","कौन हो"],
+answer:"मेरा नाम RADHA AI है।"
+},
+{
+keys:["पर्यायवाची"],
+answer:"जल: पानी, नीर, सलिल। सूर्य: रवि, भानु। पृथ्वी: धरती, वसुंधरा।"
+},
+{
+keys:["विलोम"],
+answer:"दिन-रात, सच-झूठ, जीत-हार, सुख-दुख, अच्छा-बुरा।"
+},
+{
+keys:["संधि","समास"],
+answer:"संधि के प्रकार स्वर, व्यंजन और विसर्ग हैं। समास के प्रमुख छह प्रकार हैं।"
+},
+{
+keys:["tense","टेंस"],
+answer:"Tense के तीन मुख्य प्रकार हैं Present, Past और Future."
+},
+{
+keys:["verb"],
+answer:"Go-Went-Gone, Come-Came-Come, Do-Did-Done, Write-Wrote-Written."
+},
+{
+keys:["गणित","मैथ"],
+answer:"(a+b)²=a²+2ab+b²\n(a-b)²=a²-2ab+b²\na²-b²=(a+b)(a-b)"
+},
+{
+keys:["विज्ञान"],
+answer:"पानी का रासायनिक सूत्र H2O है। नमक NaCl है। बल का सूत्र F=ma है।"
+},
+{
+keys:["जीके","सामान्य ज्ञान"],
+answer:"भारत की राजधानी नई दिल्ली है। भारत में 28 राज्य हैं।"
+},
+{
+keys:["रैप","रैपर"],
+answer:"रोज़ रैप लिखो, अपनी आवाज़ का अभ्यास करो और अपनी अलग पहचान बनाओ।"
+},
+{
+keys:["मोटिवेशन"],
+answer:"हर दिन थोड़ा आगे बढ़ो। लगातार मेहनत और अभ्यास से लक्ष्य पूरे होते हैं।"
+},
+{
+keys:["जुकाम","खांसी"],
+answer:"आराम करो, पानी पियो और जरूरत हो तो अभिभावक से बात करके डॉक्टर की सलाह लो।"
+},
+{
+keys:["सिरदर्द"],
+answer:"पानी पियो और आराम करो। तेज या लगातार दर्द में किसी बड़े को बताकर डॉक्टर से सलाह लो।"
+},
+{
+keys:["पेट दर्द"],
+answer:"आराम करो और किसी भरोसेमंद बड़े को बताओ। तेज या लगातार दर्द में डॉक्टर से सलाह लो।"
+}
 ];
 
-function speak(text, audioPath = null) {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
-  }
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+function offlineBrain(q){
+let question=q.toLowerCase();
 
-  if (audioPath) {
-    currentAudio = new Audio(audioPath);
-    currentAudio.onended = () => {
-      if (isAutoListen) startListening(true);
-    };
-    currentAudio.onerror = () => speakFallback(text);
-    currentAudio.play().catch(() => speakFallback(text));
-    return;
-  }
-
-  speakFallback(text);
+for(let item of knowledge){
+if(item.keys.some(k=>question.includes(k))){
+return item.answer;
+}
 }
 
-function speakFallback(text) {
-  if (!("speechSynthesis" in window)) return;
-  const utterance = new SpeechSynthesisUtterance(text.replace(/[•|\n]/g, " "));
-  utterance.lang = "hi-IN";
-  utterance.onend = () => {
-    if (isAutoListen) startListening(true);
-  };
-  window.speechSynthesis.speak(utterance);
+return "यह सवाल मेरे ऑफलाइन ज्ञान में अभी उपलब्ध नहीं है। इंटरनेट और AI सर्वर उपलब्ध होने पर ऑनलाइन जवाब लेने की कोशिश करूँगी।";
 }
 
-function getReplyObj(command) {
-  const q = command.toLowerCase().trim();
-  for (const item of qaBank) {
-    if (item.keys.some(k => q.includes(k))) {
-      return {
-        text: typeof item.ans === "function" ? item.ans() : item.ans,
-        audio: item.audio || null
-      };
-    }
-  }
-  return {
-    text: "यह सवाल अभी बैंक में नहीं है। आप पढ़ाई (पर्यायवाची, विलोम, संधि, समास, अलंकार, टेंस, वर्ब, मैथ, विज्ञान, जीके), रैप/हरियाणवी, मोटिवेशन या देसी उपाय (जुकाम, सिरदर्द, बदन दर्द, पेट दर्द, गला, फिटनेस) पूछ सकते हैं।",
-    audio: null
-  };
+// ऑनलाइन AI सर्वर कनेक्शन
+async function onlineBrain(q){
+
+if(!AI_SERVER_URL) throw new Error("AI सर्वर सेट नहीं है");
+
+let response=await fetch(AI_SERVER_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({question:q})
+});
+
+if(!response.ok) throw new Error("Server unavailable");
+
+let data=await response.json();
+
+if(!data.answer) throw new Error("No answer");
+
+return data.answer;
 }
 
-function handleCommand(command) {
-  const status = document.getElementById("status");
-  const replyEl = document.getElementById("reply");
-  const clean = (command || "").trim();
-  if (!clean) return;
+async function getAnswer(q){
 
-  status.innerText = "तुमने कहा: " + clean;
-  const result = getReplyObj(clean);
-  replyEl.innerText = result.text;
-  speak(result.text, result.audio);
+if(navigator.onLine && AI_SERVER_URL){
+try{
+return await onlineBrain(q);
+}catch(e){
+console.log("Online AI unavailable",e);
+}
 }
 
-function handleText() {
-  const input = document.getElementById("msgInput");
-  handleCommand(input.value);
-  input.value = "";
+return offlineBrain(q);
 }
 
-function stopListening() {
-  isAutoListen = false;
-  if (recognition) {
-    try { recognition.stop(); } catch (_) {}
-  }
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
-  }
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-  document.getElementById("status").innerText = "रोक दिया गया।";
+async function askRadha(){
+
+let input=document.getElementById("question");
+let q=input.value.trim();
+
+if(!q)return;
+
+input.value="";
+await processQuestion(q);
 }
 
-function startListening(fromAuto = false) {
-  const status = document.getElementById("status");
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    status.innerText = "इस ब्राउज़र में माइक नहीं चल रहा, नीचे लिखकर भेजें।";
-    return;
-  }
-
-  if (!fromAuto) isAutoListen = true;
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "hi-IN";
-  recognition.continuous = false;
-  recognition.interimResults = false;
-
-  recognition.onstart = function () {
-    status.innerText = "राधा सुन रही है... बोलिए!";
-  };
-
-  recognition.onresult = function (event) {
-    const command = event.results[0][0].transcript;
-    handleCommand(command);
-  };
-
-  recognition.onerror = function (event) {
-    if (event.error === "no-speech" && isAutoListen) {
-      startListening(true);
-      return;
-    }
-    isAutoListen = false;
-    status.innerText = "MIC ERROR: " + event.error;
-  };
-
-  try {
-    recognition.start();
-  } catch (error) {
-    status.innerText = "ERROR: " + error.message;
-  }
+async function ask(q){
+await processQuestion(q);
 }
+
+async function processQuestion(q){
+
+document.getElementById("status").innerText="RADHA सोच रही है...";
+
+let answer=await mediaCommand(q);
+
+if(!answer){
+answer=await getAnswer(q);
+}
+
+document.getElementById("reply").innerText=answer;
+document.getElementById("status").innerText="RADHA तैयार है!";
+speak(answer);
+}
+
+// =================================
+// RADHA VOICE SYSTEM
+// =================================
+
+let recognition=null;
+let autoListen=false;
+
+function speak(text){
+
+if(!("speechSynthesis" in window))return;
+
+speechSynthesis.cancel();
+
+let u=new SpeechSynthesisUtterance(text);
+u.lang=document.getElementById("voiceLanguage").value;
+
+speechSynthesis.speak(u);
+}
+
+function testVoice(){
+speak("नमस्ते! मैं राधा हूँ।");
+}
+
+function startListening(){
+
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(!SR){
+alert("इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।");
+return;
+}
+
+autoListen=true;
+recognition=new SR();
+recognition.lang="hi-IN";
+recognition.continuous=false;
+
+recognition.onstart=()=>{
+document.getElementById("status").innerText="RADHA सुन रही है...";
+};
+
+recognition.onresult=e=>{
+processQuestion(e.results[0][0].transcript);
+};
+
+recognition.onerror=e=>{
+document.getElementById("status").innerText="माइक की समस्या: "+e.error;
+};
+
+recognition.start();
+}
+
+function stopListening(){
+
+autoListen=false;
+
+if(recognition){
+try{recognition.stop()}catch(e){}
+}
+
+speechSynthesis.cancel();
+document.getElementById("status").innerText="बंद कर दिया गया।";
+}
+
+// =================================
+// MEDIA LIBRARY
+// =================================
+
+let database=null;
+let currentURL=null;
+let previousMedia=null;
+
+function openDatabase(){
+
+return new Promise((resolve,reject)=>{
+
+let request=indexedDB.open("RADHA_MASTER_DATABASE",1);
+
+request.onupgradeneeded=()=>{
+let db=request.result;
+
+if(!db.objectStoreNames.contains("media")){
+db.createObjectStore("media",{keyPath:"id"});
+}
+};
+
+request.onsuccess=()=>{
+database=request.result;
+resolve();
+};
+
+request.onerror=()=>reject(request.error);
+
+});
+}
+
+function getMedia(){
+
+return new Promise((resolve,reject)=>{
+
+let tx=database.transaction("media","readonly");
+let request=tx.objectStore("media").getAll();
+
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+
+});
+}
+
+function saveMedia(item){
+
+return new Promise((resolve,reject)=>{
+
+let tx=database.transaction("media","readwrite");
+tx.objectStore("media").put(item);
+
+tx.oncomplete=()=>resolve();
+tx.onerror=()=>reject(tx.error);
+
+});
+}
+
+async function addFiles(files){
+
+await openDatabase();
+
+for(let file of files){
+
+if(!file.type.startsWith("audio/") &&
+!file.type.startsWith("video/"))continue;
+
+let title=prompt("फाइल का नाम लिखें:",file.name);
+
+if(title===null)continue;
+
+let category=prompt(
+"कैटेगरी लिखें: लव स्टोरी, कॉमेडी, एक्शन, इमोशनल, हॉरर, सस्पेंस, बेवफा/दर्द, पंजाबी/रैप या अन्य",
+"अन्य"
+);
+
+if(category===null)continue;
+
+let item={
+id:Date.now().toString()+Math.random(),
+title:title,
+category:category,
+type:file.type.startsWith("audio/")?"audio":"video",
+blob:file,
+plays:0,
+lastPlayed:0
+};
+
+await saveMedia(item);
+
+}
+
+renderMedia();
+}
+
+async function renderMedia(){
+
+await openDatabase();
+
+let items=await getMedia();
+
+let type=document.getElementById("type").value;
+let category=document.getElementById("category").value;
+let search=document.getElementById("search").value.toLowerCase();
+
+items=items.filter(x=>
+(type==="all"||x.type===type)&&
+(category==="all"||x.category===category)&&
+x.title.toLowerCase().includes(search)
+);
+
+document.getElementById("count").innerText=
+"कुल फाइलें: "+items.length;
+
+let list=document.getElementById("mediaList");
+list.innerHTML="";
+
+items.forEach(item=>{
+
+let div=document.createElement("div");
+div.className="item";
+
+let title=document.createElement("b");
+title.innerText=(item.type==="audio"?"🎵 ":"🎬 ")+item.title;
+
+let info=document.createElement("p");
+info.className="small";
+info.innerText=item.category+" | "+item.plays+" बार चलाया गया";
+
+let play=document.createElement("button");
+play.innerText="▶ चलाओ";
+play.onclick=()=>playMedia(item.id);
+
+let del=document.createElement("button");
+del.innerText="हटाओ";
+del.onclick=()=>deleteMedia(item.id);
+
+div.append(title,info,play,del);
+list.appendChild(div);
+
+});
+
+}
+
+async function playMedia(id){
+
+let items=await getMedia();
+let item=items.find(x=>x.id===id);
+
+if(!item)return;
+
+let audio=document.getElementById("audioPlayer");
+let video=document.getElementById("videoPlayer");
+
+audio.pause();
+video.pause();
+
+audio.style.display="none";
+video.style.display="none";
+
+if(currentURL)URL.revokeObjectURL(currentURL);
+
+currentURL=URL.createObjectURL(item.blob);
+
+let player=item.type==="audio"?audio:video;
+
+player.src=currentURL;
+player.style.display="block";
+
+try{
+await player.play();
+}catch(e){}
+
+item.plays++;
+item.lastPlayed=Date.now();
+
+await saveMedia(item);
+
+previousMedia=id;
+
+localStorage.setItem("RADHA_LAST_MEDIA",id);
+
+document.getElementById("reply").innerText=
+"अभी चल रहा है: "+item.title;
+
+renderMedia();
+
+}
+
+async function deleteMedia(id){
+
+if(!confirm("क्या यह फाइल हटानी है?"))return;
+
+let tx=database.transaction("media","readwrite");
+tx.objectStore("media").delete(id);
+
+tx.oncomplete=renderMedia;
+
+}
+
+async function playPrevious(){
+
+let id=previousMedia||localStorage.getItem("RADHA_LAST_MEDIA");
+
+if(id)await playMedia(id);
+else alert("अभी कोई पिछली फाइल नहीं है।");
+
+}
+
+// आवाज़ से मीडिया चलाना
+async function mediaCommand(q){
+
+let text=q.toLowerCase();
+
+if(!/चलाओ|लगाओ|सुनाओ|पिछली|फिर से/.test(text)){
+return null;
+}
+
+let items=await getMedia();
+
+if(!items.length){
+return "RADHA OFFLINE WORLD में अभी कोई मीडिया फाइल नहीं है।";
+}
+
+if(/पिछली|आखिरी|वही.*फिर/.test(text)){
+let id=previousMedia||localStorage.getItem("RADHA_LAST_MEDIA");
+
+if(id){
+playMedia(id);
+return "पिछली फाइल चला रही हूँ।";
+}
+
+return "अभी पिछली फाइल उपलब्ध नहीं है।";
+}
+
+let type=/गाना|गाने|सॉन्ग|song/.test(text)?"audio":
+/मूवी|फिल्म|वीडियो|movie/.test(text)?"video":null;
+
+let cat="";
+
+if(/लव|लवर|प्यार/.test(text))cat="लव स्टोरी";
+else if(/कॉमेडी/.test(text))cat="कॉमेडी";
+else if(/एक्शन/.test(text))cat="एक्शन";
+else if(/इमोशनल|दर्द|बेवफा/.test(text))cat="इमोशनल";
+else if(/हॉरर/.test(text))cat="हॉरर";
+else if(/सस्पेंस/.test(text))cat="सस्पेंस";
+else if(/रैप|पंजाबी/.test(text))cat="पंजाबी/रैप";
+
+let found=items.filter(x=>
+(!type||x.type===type)&&
+(!cat||x.category===cat)
+);
+
+if(!found.length){
+return "इस कैटेगरी में कोई फाइल नहीं मिली।";
+}
+
+found.sort((a,b)=>a.lastPlayed-b.lastPlayed);
+
+playMedia(found[0].id);
+
+return "तुम्हारे लिए "+found[0].title+" चला रही हूँ।";
+
+}
+
+// =================================
+// MENU
+// =================================
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show");
+}
+
+function showPanel(id){
+
+document.querySelectorAll(".panel").forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+document.getElementById("menu").classList.remove("show");
+
+if(id==="world")renderMedia();
+
+}
+
+openDatabase().then(renderMedia).catch(e=>{
+console.log("Database error",e);
+});
+
 </script>
+
 </body>
 </html>
