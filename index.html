@@ -237,8 +237,6 @@ audio, video, iframe { width: 100%; border-radius: 12px; margin-top: 10px; backg
 </head>
 
 <body>
-<audio id="bgTune" loop preload="auto"></audio>
-
 <div class="top-menu-wrap">
   <button type="button" class="menu-toggle-btn" onclick="toggleMenuDrawer()">☰ MENU</button>
   <div class="menu-drawer" id="menuDrawer">
@@ -640,12 +638,6 @@ function populateVoices() {
   });
 }
 
-function duckTuneWhileTalking(talking) {
-  const bg = document.getElementById("bgTune");
-  if (!bg || bg.paused) return;
-  bg.volume = talking ? 0.05 : 0.22;
-}
-
 function polishSpeechText(text) {
   const clean = String(text || "").replace(/[•|\n]/g, ", ").trim();
   if (settings.tone === "warm") return `सुनो, ${clean}`;
@@ -656,14 +648,12 @@ function polishSpeechText(text) {
 function finishSpeaking() {
   isSpeaking = false;
   document.getElementById("radhaCircle").classList.remove("speaking");
-  duckTuneWhileTalking(false);
   if (alwaysListen) scheduleRecognitionRestart(350);
 }
 
 function speak(text) {
   isSpeaking = true;
   pauseRecognitionTemporarily();
-  duckTuneWhileTalking(true);
   document.getElementById("radhaCircle").classList.add("speaking");
 
   if (settings.customVoiceUrl) {
@@ -772,11 +762,8 @@ function startRecognitionEngine() {
 function toggleAlwaysListening() {
   alwaysListen = !alwaysListen;
   updateMicButton();
-  if (alwaysListen) {
-    startRecognitionEngine();
-  } else {
-    stopListening();
-  }
+  if (alwaysListen) startRecognitionEngine();
+  else stopListening();
 }
 
 function stopListening() {
@@ -788,7 +775,6 @@ function stopListening() {
   if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
   isRecognizing = false;
   document.getElementById("radhaCircle").classList.remove("speaking", "listening");
-  duckTuneWhileTalking(false);
   setStatus("माइक बंद कर दिया गया।");
 }
 
@@ -920,10 +906,14 @@ async function askSmartBrain(command) {
       if (res.ok) {
         const data = await res.json();
         if (data?.reply) return data.reply;
+      } else {
+        showError(`बैकएंड रिस्पॉन्स स्टेटस: ${res.status}`);
       }
-    } catch (_) {}
+    } catch (err) {
+      showError("बैकएंड कनेक्ट नहीं हो सका: " + (err?.message || err));
+    }
   }
-  return `यह बात अभी लोकल लिस्ट में नहीं है, पर मैं इसे समझ रही हूँ: "${q}"। (ऑनलाइन AI के लिए BACKEND_URL जोड़ें।)`;
+  return `यह बात अभी लोकल लिस्ट में नहीं है, पर मैं इसे समझ रही हूँ: "${q}"।`;
 }
 
 function handleVoiceCommand(command) {
@@ -947,7 +937,7 @@ async function getReply(command) {
     return findAndAutoPlay(command);
   }
   for (const item of qaBank) {
-    if (item.keys.some(k => q.includes(k))) return typeof item.ans === "function" ? item.ans() : item.ans;
+    if (item.keys.some(k => q.includes(k.toLowerCase()))) return typeof item.ans === "function" ? item.ans() : item.ans;
   }
   return await askSmartBrain(command);
 }
@@ -1093,8 +1083,12 @@ async function addCategory() {
   if (!categories.includes(name)) categories.push(name);
   inp.value = "";
   await openDB();
-  const tx = db.transaction(STORE_META, "readwrite");
-  tx.objectStore(STORE_META).put({ key: "categories", value: categories });
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_META, "readwrite");
+    tx.objectStore(STORE_META).put({ key: "categories", value: categories });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
   renderCategoryFilter();
   renderMedia();
 }
@@ -1106,9 +1100,13 @@ async function renameMedia(id) {
   if (!nextName || !nextName.trim()) return;
   item.name = nextName.trim();
   await openDB();
-  const tx = db.transaction(STORE_MEDIA, "readwrite");
-  tx.objectStore(STORE_MEDIA).put(item);
-  tx.oncomplete = () => renderMedia();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_MEDIA, "readwrite");
+    tx.objectStore(STORE_MEDIA).put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  renderMedia();
 }
 
 async function changeMediaCategory(id, cat) {
@@ -1116,19 +1114,25 @@ async function changeMediaCategory(id, cat) {
   if (!item) return;
   item.category = cat;
   await openDB();
-  const tx = db.transaction(STORE_MEDIA, "readwrite");
-  tx.objectStore(STORE_MEDIA).put(item);
-  tx.oncomplete = () => renderMedia();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_MEDIA, "readwrite");
+    tx.objectStore(STORE_MEDIA).put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  renderMedia();
 }
 
 async function deleteMedia(id) {
   await openDB();
-  const tx = db.transaction(STORE_MEDIA, "readwrite");
-  tx.objectStore(STORE_MEDIA).delete(id);
-  tx.oncomplete = () => {
-    if (currentMedia?.id === id) { stopMediaPlayers(); currentMedia = null; }
-    loadMediaFromDB();
-  };
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_MEDIA, "readwrite");
+    tx.objectStore(STORE_MEDIA).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  if (currentMedia?.id === id) { stopMediaPlayers(); currentMedia = null; }
+  await loadMediaFromDB();
 }
 
 function stopMediaPlayers() {
@@ -1140,7 +1144,6 @@ function stopMediaPlayers() {
 function playMediaById(id) {
   const item = mediaCache.find(m => m.id === id);
   if (!item?.blob) return;
-  document.getElementById("bgTune").pause();
   stopMediaPlayers();
   activeObjectUrl = URL.createObjectURL(item.blob);
   currentMedia = item;
