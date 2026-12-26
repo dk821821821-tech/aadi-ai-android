@@ -334,7 +334,6 @@ audio, video, iframe { width: 100%; border-radius: 12px; margin-top: 10px; backg
 <div id="errorBox"></div>
 <p id="reply">यहाँ पूरी पढ़ाई, रैप/बीट्स के नोट्स, मोटिवेशन, टेक और घरेलू उपाय दिखेंगे। कोई भी बटन दबाएँ या बोलकर पूछें।</p>
 
-<!-- HOME -->
 <section id="sec-home" class="section active">
   <h2>होम — RADHA AI</h2>
   <p class="media-meta">वॉइस कमांड: "RADHA, स्टडी खोलो", "RADHA, गाना चलाओ", "RADHA, मूवी चलाओ", "RADHA, होम पर जाओ"।</p>
@@ -352,7 +351,6 @@ audio, video, iframe { width: 100%; border-radius: 12px; margin-top: 10px; backg
   </div>
 </section>
 
-<!-- STUDY -->
 <section id="sec-study" class="section">
   <h2>स्टडी — हिंदी, अंग्रेजी, गणित, विज्ञान, जीके</h2>
   <div class="row">
@@ -364,7 +362,6 @@ audio, video, iframe { width: 100%; border-radius: 12px; margin-top: 10px; backg
   </div>
 </section>
 
-<!-- MUSIC & RAP + YOUTUBE -->
 <section id="sec-music" class="section">
   <h2>म्यूजिक, रैप, मूवी और YouTube</h2>
   <div class="row">
@@ -418,7 +415,6 @@ audio, video, iframe { width: 100%; border-radius: 12px; margin-top: 10px; backg
   </div>
 </section>
 
-<!-- HEALTH -->
 <section id="sec-health" class="section">
   <h2>हेल्थ सेक्शन</h2>
   <div class="row">
@@ -430,7 +426,6 @@ audio, video, iframe { width: 100%; border-radius: 12px; margin-top: 10px; backg
   <p class="media-meta">यह सामान्य घरेलू जानकारी है। तेज़ बुखार या गंभीर लक्षण में डॉक्टर से सलाह लें।</p>
 </section>
 
-<!-- DATA -->
 <section id="sec-data" class="section">
   <h2>डेटा और कनेक्शन स्थिति</h2>
   <p>कनेक्शन: <span class="badge" id="netBadge">जाँच हो रही है...</span></p>
@@ -438,7 +433,6 @@ audio, video, iframe { width: 100%; border-radius: 12px; margin-top: 10px; backg
   <p class="media-meta">नोट: ब्राउज़र 20 GB कोटा खुद तय नहीं करता; यह केवल UI लक्ष्य है। सिम का बचा हुआ मोबाइल डेटा बैलेंस सीधे नहीं पढ़ा जा सकता।</p>
 </section>
 
-<!-- SETTINGS -->
 <section id="sec-settings" class="section">
   <h2>सेटिंग्स</h2>
   <div class="setting-row">
@@ -513,11 +507,6 @@ const mixLibrary = [
   { title: "दर्द भरा गाना 1", videoId: "", tags: ["दर्द", "सैड", "दुखी", "sad", "heartbreak"] },
   { title: "हरियाणवी लव सॉन्ग", videoId: "", tags: ["हरियाणवी", "प्यार", "लव", "haryanvi"] },
   { title: "पंजाबी दर्द भरा गाना", videoId: "", tags: ["पंजाबी", "दर्द", "सैड", "punjabi", "sad"] }
-];
-
-const movieLibrary = [
-  { title: "हिंदी मूवी 1", videoId: "", tags: ["मूवी", "movie", "फिल्म", "वीडियो", "video"] },
-  { title: "एक्शन मूवी", videoId: "", tags: ["एक्शन", "action", "मूवी", "movie"] }
 ];
 
 const mediaBank = {
@@ -903,12 +892,9 @@ async function askSmartBrain(command) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: q, history: chatHistory.slice(-6), qaBankSeed: localSeed })
       });
-      if (res.ok) {
-        const data = await res.json();
-        if (data?.reply) return data.reply;
-      } else {
-        showError(`बैकएंड रिस्पॉन्स स्टेटस: ${res.status}`);
-      }
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.reply) return data.reply;
+      showError(data?.reply || `बैकएंड रिस्पॉन्स स्टेटस: ${res.status}`);
     } catch (err) {
       showError("बैकएंड कनेक्ट नहीं हो सका: " + (err?.message || err));
     }
